@@ -1,0 +1,92 @@
+== Fuzzy Security Report for /home/avvocato/MyHardhatProjects/LHILecceNFT/flat_LHILecceNFTUpgradeable.sol ==
+
+[CRITICAL] 4 finding(s)
+- line 124: selfdestruct/suicide usage
+- line 282: delegatecall usage
+- line 2427: selfdestruct/suicide usage
+- line 2585: delegatecall usage
+
+[WARNING] 47 finding(s)
+- line 331: inline assembly usage
+- line 332: inline assembly usage
+- line 333: inline assembly usage
+- line 366: Function initialize: missing access-control modifier (onlyOwner/onlyRole/whenNotPaused)
+- line 372: Function initializeV2: missing access-control modifier (onlyOwner/onlyRole/whenNotPaused)
+- line 679: inline assembly usage
+- line 702: inline assembly usage
+- line 716: inline assembly usage
+- line 1019: inline assembly usage
+- line 1020: inline assembly usage
+- line 1025: inline assembly usage
+- line 1026: inline assembly usage
+- line 1078: weak randomness source
+- line 1108: Function foo: potential state change without access-control modifier
+- line 1108: Function foo: low-level call without nonReentrant
+- line 1263: Function renounceRole: potential state change without access-control modifier
+- line 1923: Function setApprovalForAll: missing access-control modifier (onlyOwner/onlyRole/whenNotPaused)
+- line 1923: Function setApprovalForAll: potential state change without access-control modifier
+- line 1937: Function safeTransferFrom: potential state change without access-control modifier
+- line 1954: Function safeBatchTransferFrom: potential state change without access-control modifier
+- line 2634: inline assembly usage
+- line 2635: inline assembly usage
+- line 2636: inline assembly usage
+- line 2681: Function setTokenID100maxValue: low-level call without nonReentrant
+- line 2700: Function setMintPrice100: low-level call without nonReentrant
+- line 2712: Function setTokenPriceEur: low-level call without nonReentrant
+- line 2722: Function mint100: low-level call without nonReentrant
+- line 2732: Function mintLHISA: low-level call without nonReentrant
+- line 2750: Function setLogEnabled: low-level call without nonReentrant
+- line 2760: Function setLogsEnabled: low-level call without nonReentrant
+- line 2819: Function initialize: missing access-control modifier (onlyOwner/onlyRole/whenNotPaused)
+- line 2819: Function initialize: potential state change without access-control modifier
+- line 2819: Function initialize: low-level call without nonReentrant
+- line 2839: Function pause: low-level call without nonReentrant
+- line 2844: Function unpause: low-level call without nonReentrant
+- line 2851: Function mint: low-level call without nonReentrant
+- line 2855: Function mintBatch: low-level call without nonReentrant
+- line 2859: Function burn: low-level call without nonReentrant
+- line 2882: Function setContractURI: low-level call without nonReentrant
+- line 2888: Function setBlocklist: low-level call without nonReentrant
+- line 2894: Function setRateLimitBlocks: low-level call without nonReentrant
+- line 2907: Function rescueERC20: low-level call without nonReentrant
+- line 2909: low-level call usage
+- line 2914: Function rescueERC721: low-level call without nonReentrant
+- line 2916: low-level call usage
+- line 2921: Function rescueERC1155: low-level call without nonReentrant
+- line 2923: low-level call usage
+
+[NOTICE] 34 finding(s)
+- line 1: Multiple pragma solidity statements: 5
+- line 366: Function initialize: consider whenNotPaused guard
+- line 372: Function initializeV2: consider whenNotPaused guard
+- line 1108: Function foo: consider whenNotPaused guard
+- line 1228: Function grantRole: consider whenNotPaused guard
+- line 1243: Function revokeRole: consider whenNotPaused guard
+- line 1263: Function renounceRole: consider whenNotPaused guard
+- line 1401: Function renounceOwnership: consider whenNotPaused guard
+- line 1409: Function transferOwnership: consider whenNotPaused guard
+- line 1923: Function setApprovalForAll: consider whenNotPaused guard
+- line 1937: Function safeTransferFrom: consider whenNotPaused guard
+- line 1954: Function safeBatchTransferFrom: consider whenNotPaused guard
+- line 2674: block time/number usage
+- line 2681: Function setTokenID100maxValue: consider whenNotPaused guard
+- line 2684: block time/number usage
+- line 2685: block time/number usage
+- line 2700: Function setMintPrice100: consider whenNotPaused guard
+- line 2702: block time/number usage
+- line 2703: block time/number usage
+- line 2712: Function setTokenPriceEur: consider whenNotPaused guard
+- line 2714: block time/number usage
+- line 2715: block time/number usage
+- line 2750: Function setLogEnabled: consider whenNotPaused guard
+- line 2760: Function setLogsEnabled: consider whenNotPaused guard
+- line 2798: block time/number usage
+- line 2799: block time/number usage
+- line 2819: Function initialize: consider whenNotPaused guard
+- line 2882: Function setContractURI: consider whenNotPaused guard
+- line 2888: Function setBlocklist: consider whenNotPaused guard
+- line 2894: Function setRateLimitBlocks: consider whenNotPaused guard
+- line 2907: Function rescueERC20: consider whenNotPaused guard
+- line 2914: Function rescueERC721: consider whenNotPaused guard
+- line 2921: Function rescueERC1155: consider whenNotPaused guard
+- line 2928: Function rescueETH: consider whenNotPaused guard

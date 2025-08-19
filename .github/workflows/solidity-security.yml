@@ -1,0 +1,106 @@
+name: Solidity Security CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run-mythril:
+        description: "Esegui Mythril (analisi aggiuntiva, più lenta)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  solhint:
+    name: Solhint Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm ci
+      - name: Run Solhint
+        run: npx --yes solhint 'contracts/**/*.sol'
+
+  slither:
+    name: Slither Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm ci
+      - name: Compile (Hardhat)
+        run: npx hardhat compile
+      - name: Run Slither
+        uses: crytic/slither-action@v0.3.1
+        with:
+          node-version: '20'
+          slither-args: "--ignore-compile --config-file .slither.json ."
+
+  semgrep:
+    name: Semgrep Rules (Solidity)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run Semgrep
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/solidity
+
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Init CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          # Note: Solidity support in CodeQL is limited; this uses JS track to scan node tooling
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+
+  mythril:
+    name: Mythril (optional)
+    runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.run-mythril == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm ci
+      - name: Compile (Hardhat)
+        run: npx hardhat compile
+      - name: Install Mythril
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install mythril
+      - name: Run Mythril on flattened contract
+        run: |
+          npx hardhat flatten contracts/LHILecceNFTUpgradeable.sol > flat_LHILecceNFTUpgradeable.sol
+          myth analyze flat_LHILecceNFTUpgradeable.sol --solv 0.8.26 --execution-timeout 180 --max-depth 12 --disable-pruning

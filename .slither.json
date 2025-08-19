@@ -1,0 +1,19 @@
+{
+  "filter_paths": "node_modules|artifacts|cache|docs",
+  "exclude_dependencies": true,
+  "solc_remaps": [
+    "@openzeppelin=node_modules/@openzeppelin"
+  ],
+  "detectors_to_run": [
+    "reentrancy-eth",
+    "arbitrary-send-eth",
+    "arbitrary-send",
+    "tx-origin",
+    "controlled-delegatecall",
+    "unchecked-lowlevel",
+    "timestamp",
+  "weak-prng",
+  "suicidal",
+  "shadowing-state"
+  ]
+}

@@ -1,0 +1,24 @@
+== NOTICE (23) ==
+  L    1: Multiple pragma solidity statements: 20
+  L 2757: block time/number usage
+  L 2764: Function setTokenID100maxValue: consider whenNotPaused guard
+  L 2767: block time/number usage
+  L 2768: block time/number usage
+  L 2783: Function setMintPrice100: consider whenNotPaused guard
+  L 2785: block time/number usage
+  L 2786: block time/number usage
+  L 2795: Function setTokenPriceEur: consider whenNotPaused guard
+  L 2797: block time/number usage
+  L 2798: block time/number usage
+  L 2833: Function setLogEnabled: consider whenNotPaused guard
+  L 2843: Function setLogsEnabled: consider whenNotPaused guard
+  L 2881: block time/number usage
+  L 2882: block time/number usage
+  L 2902: Function initialize: consider whenNotPaused guard
+  L 2965: Function setContractURI: consider whenNotPaused guard
+  L 2971: Function setBlocklist: consider whenNotPaused guard
+  L 2977: Function setRateLimitBlocks: consider whenNotPaused guard
+  L 2990: Function rescueERC20: consider whenNotPaused guard
+  L 2997: Function rescueERC721: consider whenNotPaused guard
+  L 3004: Function rescueERC1155: consider whenNotPaused guard
+  L 3011: Function rescueETH: consider whenNotPaused guard

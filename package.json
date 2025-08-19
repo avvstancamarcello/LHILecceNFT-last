@@ -1,0 +1,28 @@
+{
+  "name": "lhileccenft",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx hardhat test",
+  "lint:sol": "solhint 'contracts/**/*.sol'",
+  "deploy:main": "npx hardhat run scripts/deployLHILecceNFT.js --network polygon",
+  "deploy:manager": "npx hardhat run scripts/deployTokenManager.js --network polygon"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "2.0.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "1.0.0",
+    "@openzeppelin/hardhat-upgrades": "1.28.0",
+    "dotenv": "^17.2.1",
+  "hardhat": "2.26.0",
+  "solhint": "^3.6.2"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.6",
+    "@openzeppelin/contracts-upgradeable": "^4.9.6"
+  }
+}
