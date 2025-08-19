@@ -21,6 +21,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: npm ci
+      - name: Generate flattened (Hardhat)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Genera il flatten grezzo
+          npx hardhat flatten contracts/LHILecceNFTUpgradeable.sol > flat.raw.sol
+          # Sanifica header e crea il file finale
+          OUT="flat_LHILecceNFTUpgradeable.sol"
+          {
+            cat <<'EOF'
+/**
+ *Submitted for verification at polygonscan.com on 2025-08-18
+ */
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.26;
+// Copyright (c) 2024-2025 Marcello Stanca - avvocato in Firenze
+// Tutti i diritti riservati. Questo smart contract e il bouquet di funzioni originali sono opera esclusiva dell'autore.
+EOF
+            # Salta banner iniziali (dotenv/Hardhat) e righe vuote nelle prime 10 righe del flatten grezzo
+            awk 'NR<=10 && ($0 ~ /Sources flattened with hardhat/ || $0 ~ /dotenv|Radar/ || $0 ~ /^[[:space:]]*$/){next} {print}' flat.raw.sol
+          } > "$OUT"
+          echo "Creato $OUT (intestazione sanificata)"
       - name: Verify flattened header is clean
         shell: bash
         run: |
