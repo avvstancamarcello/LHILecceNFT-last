@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# flatten guard
+bash scripts/check_flatten_header.sh || exit 1
