@@ -1,6 +1,3 @@
-[dotenv@17.2.1] injecting env (7) from .env -- tip: 📡 observe env with Radar: https://dotenvx.com/radar
-// Sources flattened with hardhat v2.26.0 https://hardhat.org
-
 // SPDX-License-Identifier: MIT
 
 // File @openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol@v4.9.6
