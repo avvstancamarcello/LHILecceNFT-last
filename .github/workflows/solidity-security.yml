@@ -15,6 +15,39 @@ permissions:
   contents: read
 
 jobs:
+  flatten-guard:
+    name: Flatten Header Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify flattened header is clean
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="flat_LHILecceNFTUpgradeable.sol"
+          if [ ! -f "$FILE" ]; then
+            echo "ERROR: Flattened file '$FILE' non trovato. Generarlo e committarlo, oppure aggiornare il percorso nel workflow." >&2
+            exit 1
+          fi
+          echo "-- Prime 15 righe del file --"
+          head -n 15 "$FILE" || true
+          # Verifica 1: presenza di SPDX nelle prime 5 righe
+          if ! head -n 5 "$FILE" | grep -q "^// SPDX-License-Identifier: MIT"; then
+            echo "ERROR: Intestazione SPDX mancante nelle prime 5 righe." >&2
+            exit 1
+          fi
+          # Verifica 2: pragma solidity ^0.8.26 nelle prime 10 righe
+          if ! head -n 10 "$FILE" | grep -q "^pragma solidity \^0\.8\.26;"; then
+            echo "ERROR: 'pragma solidity ^0.8.26;' mancante nelle prime 10 righe." >&2
+            exit 1
+          fi
+          # Verifica 3: assenza di banner indesiderati nelle prime 25 righe
+          if head -n 25 "$FILE" | grep -E -q '(dotenv|Sources flattened with hardhat)'; then
+            echo "ERROR: Rilevati banner indesiderati (dotenv/Hardhat) nelle prime righe del flatten." >&2
+            exit 1
+          fi
+          echo "Flatten header guard: OK"
   solhint:
     name: Solhint Lint
     runs-on: ubuntu-latest

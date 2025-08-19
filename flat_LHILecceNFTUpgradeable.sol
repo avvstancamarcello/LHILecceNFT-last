@@ -1,4 +1,11 @@
+/**
+ *Submitted for verification at polygonscan.com on 2025-08-18
+ */
+
 // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.26;
+// Copyright (c) 2024-2025 Marcello Stanca - avvocato in Firenze
+// Tutti i diritti riservati. Questo smart contract e il bouquet di funzioni originali sono opera esclusiva dell'autore.
 
 // File @openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol@v4.9.6
 
