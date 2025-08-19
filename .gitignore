@@ -1,0 +1,19 @@
+# Node / Hardhat
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Reports
+report_*.txt
