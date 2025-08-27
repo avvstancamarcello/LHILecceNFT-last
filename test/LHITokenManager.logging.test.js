@@ -12,7 +12,7 @@ describe("LHITokenManager Logging System", function () {
     [owner, addr1] = await ethers.getSigners();
     // Deploy mock ERC20
     const MockERC20 = await ethers.getContractFactory("MockERC20");
-    mockToken = await MockERC20.deploy("MockToken", "MOCK");
+  mockToken = await MockERC20.deploy("MockToken", "MOCK", 1000);
     await mockToken.deployed();
     // Deploy TokenManager con mockToken come usdc
     TokenManager = await ethers.getContractFactory("LHITokenManager");

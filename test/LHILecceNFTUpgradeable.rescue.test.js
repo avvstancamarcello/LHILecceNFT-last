@@ -18,7 +18,7 @@ describe("LHILecceNFTUpgradeable Rescue Functions", function () {
     await nft.deployed();
     // ERC20 mock
     ERC20Mock = await ethers.getContractFactory("ERC20Mock");
-    erc20 = await ERC20Mock.deploy("Test", "TST", owner.address, 1000);
+  erc20 = await ERC20Mock.deploy("Test", "TST", 1000);
     await erc20.transfer(nft.address, 100);
     // ERC721 mock
     ERC721Mock = await ethers.getContractFactory("ERC721Mock");

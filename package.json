@@ -5,21 +5,31 @@
   "main": "index.js",
   "scripts": {
     "test": "npx hardhat test",
-  "lint:sol": "solhint 'contracts/**/*.sol'",
-  "deploy:main": "npx hardhat run scripts/deployLHILecceNFT.js --network polygon",
-  "deploy:manager": "npx hardhat run scripts/deployTokenManager.js --network polygon"
+    "lint:sol": "solhint 'contracts/**/*.sol'",
+    "flatten:safe": "bash scripts/flatten_sanitize.sh",
+    "prepare": "husky",
+    "deploy:main": "npx hardhat run scripts/deployLHILecceNFT.js --network polygon",
+    "deploy:manager": "npx hardhat run scripts/deployTokenManager.js --network polygon",
+    "slot:impl": "npx hardhat run scripts/readImplementationSlot.js --network polygon",
+    "probe:erc20": "npx hardhat run scripts/probeERC20.js --network polygon"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "2.0.2",
-    "@nomicfoundation/hardhat-toolbox-viem": "1.0.0",
-    "@openzeppelin/hardhat-upgrades": "1.28.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@openzeppelin/hardhat-upgrades": "^1.28.0",
+    "@openzeppelin/upgrades-core": "^1.44.1",
+    "chai": "^4.3.7",
     "dotenv": "^17.2.1",
-  "hardhat": "2.26.0",
-  "solhint": "^3.6.2"
+    "ethers": "^5.7.2",
+    "hardhat": "2.26.3",
+    "husky": "^9.1.7",
+    "solhint": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.16.1",
+    "typescript": "^5.9.2"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^4.9.6",

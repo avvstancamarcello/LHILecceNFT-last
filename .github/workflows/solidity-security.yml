@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
       - name: Install deps
         run: npm ci
       - name: Generate flattened (Hardhat)
@@ -35,20 +36,18 @@ jobs:
           npx hardhat flatten contracts/LHILecceNFTUpgradeable.sol > flat.raw.sol
           # Sanifica header e crea il file finale
           OUT="flat_LHILecceNFTUpgradeable.sol"
-          {
-            cat <<'EOF'
-/**
- *Submitted for verification at polygonscan.com on 2025-08-18
- */
-
-// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.26;
-// Copyright (c) 2024-2025 Marcello Stanca - avvocato in Firenze
-// Tutti i diritti riservati. Questo smart contract e il bouquet di funzioni originali sono opera esclusiva dell'autore.
-EOF
-            # Salta banner iniziali (dotenv/Hardhat) e righe vuote nelle prime 10 righe del flatten grezzo
-            awk 'NR<=10 && ($0 ~ /Sources flattened with hardhat/ || $0 ~ /dotenv|Radar/ || $0 ~ /^[[:space:]]*$/){next} {print}' flat.raw.sol
-          } > "$OUT"
+          printf '%s\n' \
+            '/**' \
+            ' *Submitted for verification at polygonscan.com on 2025-08-18' \
+            ' */' \
+            '' \
+            '// SPDX-License-Identifier: MIT' \
+            'pragma solidity ^0.8.26;' \
+            '// Copyright (c) 2024-2025 Marcello Stanca - avvocato in Firenze' \
+            "// Tutti i diritti riservati. Questo smart contract e il bouquet di funzioni originali sono opera esclusiva dell'autore." \
+            > "$OUT"
+          # Salta banner iniziali (dotenv/Hardhat) e righe vuote nelle prime 10 righe del flatten grezzo e appendi al file
+          awk 'NR<=10 && ($0 ~ /Sources flattened with hardhat/ || $0 ~ /dotenv|Radar/ || $0 ~ /^[[:space:]]*$/){next} {print}' flat.raw.sol >> "$OUT"
           echo "Creato $OUT (intestazione sanificata)"
       - name: Verify flattened header is clean
         shell: bash
@@ -61,6 +60,11 @@ EOF
           fi
           echo "-- Prime 15 righe del file --"
           head -n 15 "$FILE" || true
+          # Verifica 0: presenza commento di verifica con data prevista
+          if ! head -n 5 "$FILE" | grep -q "Submitted for verification at polygonscan.com on 2025-08-18"; then
+            echo "ERROR: Commento di verifica Polygonscan (data 2025-08-18) mancante o errato." >&2
+            exit 1
+          fi
           # Verifica 1: presenza di SPDX nelle prime 5 righe
           if ! head -n 5 "$FILE" | grep -q "^// SPDX-License-Identifier: MIT"; then
             echo "ERROR: Intestazione SPDX mancante nelle prime 5 righe." >&2
@@ -77,6 +81,7 @@ EOF
             exit 1
           fi
           echo "Flatten header guard: OK"
+
   solhint:
     name: Solhint Lint
     runs-on: ubuntu-latest
@@ -87,10 +92,29 @@ EOF
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
       - name: Install deps
         run: npm ci
       - name: Run Solhint
         run: npx --yes solhint 'contracts/**/*.sol'
+
+  tests:
+    name: Hardhat Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Hardhat cache
+        uses: ./.github/actions/hardhat-cache
+      - name: Install deps
+        run: npm ci
+      - name: Run tests
+        run: npm test --silent
 
   slither:
     name: Slither Static Analysis
@@ -102,6 +126,9 @@ EOF
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+      - name: Hardhat cache
+        uses: ./.github/actions/hardhat-cache
       - name: Install deps
         run: npm ci
       - name: Compile (Hardhat)
@@ -109,7 +136,6 @@ EOF
       - name: Run Slither
         uses: crytic/slither-action@v0.3.1
         with:
-          node-version: '20'
           slither-args: "--ignore-compile --config-file .slither.json ."
 
   semgrep:
@@ -137,7 +163,6 @@ EOF
         uses: github/codeql-action/init@v3
         with:
           languages: javascript
-          # Note: Solidity support in CodeQL is limited; this uses JS track to scan node tooling
       - name: Autobuild
         uses: github/codeql-action/autobuild@v3
       - name: Analyze
@@ -154,6 +179,9 @@ EOF
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+      - name: Hardhat cache
+        uses: ./.github/actions/hardhat-cache
       - name: Install deps
         run: npm ci
       - name: Compile (Hardhat)

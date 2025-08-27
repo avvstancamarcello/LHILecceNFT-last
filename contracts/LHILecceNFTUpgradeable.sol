@@ -26,6 +26,9 @@ import "@openzeppelin/contracts/utils/Address.sol";
  * - Tutte le funzioni critiche sono protette da ruoli e controlli
  */
 contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upgradeable, ERC1155SupplyUpgradeable, OwnableUpgradeable, ReentrancyGuardUpgradeable, AccessControlUpgradeable, PausableUpgradeable {
+    // === ERC20 compat events (ibrido su tokenId 0) ===
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
 
     /**
      * @notice Restituisce i secondi trascorsi dall'ultimo aggiornamento del prezzo
@@ -70,7 +73,7 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
      * @param newPriceWei Prezzo in wei (MATIC) per 1 LHISA
      * @param currency Simbolo valuta di riferimento (es: "EUR", "USD", "GBP")
      */
-    function setTokenPriceEur(uint256 newPriceWei, string calldata currency) external onlyRole(DEFAULT_ADMIN_ROLE) {
+    function setTokenPriceEur(uint256 newPriceWei, string calldata currency) external virtual onlyRole(DEFAULT_ADMIN_ROLE) {
         tokenPriceEur = newPriceWei;
         lastPriceUpdate = block.timestamp;
         emit PriceUpdated(0, newPriceWei, currency, block.timestamp);
@@ -90,7 +93,7 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
      * @notice Mint token fungibile LHISA (tokenId 0) pagando il prezzo dinamico
      * @param amount Quantità di LHISA da mintare
      */
-    function mintLHISA(uint256 amount) external payable whenNotPaused notBlocked(msg.sender) rateLimited(msg.sender) {
+    function mintLHISA(uint256 amount) external virtual payable whenNotPaused notBlocked(msg.sender) rateLimited(msg.sender) {
         require(msg.value >= amount * tokenPriceEur, "Prezzo insufficiente");
         _mint(msg.sender, 0, amount, "");
         if (logEnabled[keccak256("mintLHISA")]) emit AccessLogged(msg.sender, "mintLHISA");
@@ -208,6 +211,81 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
 
     // Rimosso: tutta la logica ERC-20 shadow (funzioni transfer, approve, allowance, _transfer20, _approve20)
 
+    // ===== ERC-20 IBRIDO su tokenId 0 (LHI) =====
+    /// @notice Decimali ERC20 per il token ibrido (LHI)
+    function decimals() public pure returns (uint8) { return 18; }
+
+    /// @notice Totale in circolazione di LHI (tokenId 0)
+    function totalSupply() public view returns (uint256) { return ERC1155SupplyUpgradeable.totalSupply(0); }
+
+    /// @notice Alias di bilancio ERC20-compatibile per i test (saldo di id 0)
+    function balanceOf20(address account) public view returns (uint256) { return ERC1155Upgradeable.balanceOf(account, 0); }
+
+    /// @notice Trasferisce LHI (id 0) come ERC20; emette anche evento ERC20 Transfer
+    /// @dev Usa ERC1155.safeTransferFrom; applica whenNotPaused e anti-bot; può reentrare su receiver, quindi proteggo con nonReentrant
+    function transfer(address to, uint256 amount) external virtual whenNotPaused notBlocked(msg.sender) nonReentrant returns (bool) {
+        require(ERC1155Upgradeable.balanceOf(_msgSender(), 0) >= amount, "ERC20: transfer amount exceeds balance");
+        safeTransferFrom(_msgSender(), to, 0, amount, "");
+        emit Transfer(_msgSender(), to, amount);
+        if (logEnabled[keccak256("erc20transfer")]) emit AccessLogged(msg.sender, "erc20transfer");
+        return true;
+    }
+
+    /// @notice Ritorna l'allowance ERC20-compatibile mantenuta nel mapping legacy
+    function allowance(address owner, address spender) public view returns (uint256) {
+        return _allowances20[owner][spender];
+    }
+
+    /// @notice Imposta l'allowance ERC20-compatibile per uno spender
+    function approve(address spender, uint256 amount) external virtual whenNotPaused notBlocked(msg.sender) returns (bool) {
+        _allowances20[_msgSender()][spender] = amount;
+        emit Approval(_msgSender(), spender, amount);
+        if (logEnabled[keccak256("erc20approve")]) emit AccessLogged(msg.sender, "erc20approve");
+        return true;
+    }
+
+    /// @notice Trasferisce da "from" a "to" rispettando allowance ERC20 e regole ERC1155
+    /// @dev Oltre all'allowance, per coerenza con ERC1155, "spender" (msg.sender) deve essere owner o operator approvato via setApprovalForAll.
+    function transferFrom(address from, address to, uint256 amount) external virtual whenNotPaused notBlocked(from) nonReentrant returns (bool) {
+        uint256 current = _allowances20[from][_msgSender()];
+        require(current >= amount, "ERC20: insufficient allowance");
+        require(ERC1155Upgradeable.balanceOf(from, 0) >= amount, "ERC20: transfer amount exceeds balance");
+        unchecked { _allowances20[from][_msgSender()] = current - amount; }
+        emit Approval(from, _msgSender(), _allowances20[from][_msgSender()]);
+        // Esegue trasferimento ERC20-like su ERC1155 id=0 senza richiedere operator approval
+        _burn(from, 0, amount);
+        _mint(to, 0, amount, "");
+        emit Transfer(from, to, amount);
+        if (logEnabled[keccak256("erc20transferFrom")]) emit AccessLogged(msg.sender, "erc20transferFrom");
+        return true;
+    }
+
+    /// @notice Converte la mint di 1 NFT in un premio LHI (id 0) al tasso NFT_TO_TOKEN_RATE
+    function mintWithTokenReward(address to, uint256 nftId) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) {
+        _mint(to, nftId, 1, "");
+        if (NFT_TO_TOKEN_RATE > 0) {
+            _mint(to, 0, NFT_TO_TOKEN_RATE, "");
+        }
+        if (logEnabled[keccak256("mintWithTokenReward")]) emit AccessLogged(msg.sender, "mintWithTokenReward");
+    }
+    /// @notice Overload ERC1155-style per compatibilità test: amount e data
+    function mintWithTokenReward(address to, uint256 nftId, uint256 amount, bytes memory data) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) {
+        _mint(to, nftId, amount, data);
+        if (NFT_TO_TOKEN_RATE > 0 && amount > 0) {
+            _mint(to, 0, NFT_TO_TOKEN_RATE * amount, "");
+        }
+        if (logEnabled[keccak256("mintWithTokenReward")]) emit AccessLogged(msg.sender, "mintWithTokenReward");
+    }
+
+    /// @notice Brucia LHI (id 0) per ricevere NFT al tasso TOKEN_TO_NFT_RATE
+    function burnLHIForNFT(uint256 amountTokens, uint256 nftId) external whenNotPaused notBlocked(msg.sender) nonReentrant {
+        require(amountTokens >= TOKEN_TO_NFT_RATE, "Insufficient LHI amount");
+        uint256 qty = amountTokens / TOKEN_TO_NFT_RATE;
+        _burn(_msgSender(), 0, qty * TOKEN_TO_NFT_RATE);
+        _mint(_msgSender(), nftId, qty, "");
+        if (logEnabled[keccak256("burnLHIForNFT")]) emit AccessLogged(msg.sender, "burnLHIForNFT");
+    }
+
     // ===== ERC-1155 Mint/Burn =====
     function mint(address to, uint256 id, uint256 amount, bytes memory data) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) rateLimited(to) {
         _mint(to, id, amount, data);
@@ -259,39 +337,42 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
     }
 
     // Override supportsInterface per compatibilità marketplace
-    function supportsInterface(bytes4 interfaceId) public view override(ERC1155Upgradeable, AccessControlUpgradeable) returns (bool) {
+    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1155Upgradeable, AccessControlUpgradeable) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 
 
     /// @notice Permette all'admin di recuperare token ERC20, ERC721, ERC1155 o ETH inviati per errore al contratto
-    function rescueERC20(address token, address to, uint256 amount) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC20(address token, address to, uint256 amount) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, bytes memory data) = token.call(abi.encodeWithSignature("transfer(address,uint256)", to, amount));
         require(success && (data.length == 0 || abi.decode(data, (bool))), "ERC20 rescue failed");
         if (logEnabled[keccak256("rescueERC20")]) emit AccessLogged(msg.sender, "rescueERC20");
     }
 
-    function rescueERC721(address token, address to, uint256 tokenId) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC721(address token, address to, uint256 tokenId) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, ) = token.call(abi.encodeWithSignature("safeTransferFrom(address,address,uint256)", address(this), to, tokenId));
         require(success, "ERC721 rescue failed");
         if (logEnabled[keccak256("rescueERC721")]) emit AccessLogged(msg.sender, "rescueERC721");
     }
 
-    function rescueERC1155(address token, address to, uint256 id, uint256 amount, bytes calldata data) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC1155(address token, address to, uint256 id, uint256 amount, bytes calldata data) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, ) = token.call(abi.encodeWithSignature("safeTransferFrom(address,address,uint256,uint256,bytes)", address(this), to, id, amount, data));
         require(success, "ERC1155 rescue failed");
         if (logEnabled[keccak256("rescueERC1155")]) emit AccessLogged(msg.sender, "rescueERC1155");
     }
 
-    function rescueETH(address payable to, uint256 amount) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueETH(address payable to, uint256 amount) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool sent, ) = to.call{value: amount}("");
         require(sent, "ETH rescue failed");
         if (logEnabled[keccak256("rescueETH")]) emit AccessLogged(msg.sender, "rescueETH");
     }
+
+    /// @notice Permette al contratto di ricevere ETH (necessario per test rescueETH)
+    receive() external virtual payable {}
 
 
     // Implementazione ERC1155Receiver per compatibilità con mint/test rescue

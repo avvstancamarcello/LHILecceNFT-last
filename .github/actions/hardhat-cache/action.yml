@@ -1,0 +1,14 @@
+name: Hardhat Cache
+description: Restore Hardhat artifacts/cache for faster recompiles
+runs:
+  using: "composite"
+  steps:
+    - name: Restore Hardhat artifacts/cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          artifacts
+          cache
+        key: ${{ runner.os }}-hardhat-${{ hashFiles('package-lock.json', 'hardhat.config.js', 'contracts/**/*.sol') }}
+        restore-keys: |
+          ${{ runner.os }}-hardhat-

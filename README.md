@@ -29,6 +29,69 @@ Il badge “CI” qui sopra indica lo stato delle verifiche automatiche (lint, a
 
 Nota: sostituisci `OWNER/REPO` nell’URL del badge con l’organizzazione e il nome del repository GitHub dopo il primo push.
 
+### Nota per i contributor: cache Hardhat riutilizzabile in CI
+
+Per velocizzare le compilazioni in CI, questo repo include una action composita per ripristinare la cache di Hardhat (artifacts/cache):
+
+- Percorso: `./.github/actions/hardhat-cache`
+- Uso nei job che compilano:
+  - Aggiungi dopo lo step `setup-node` la riga:
+    - `uses: ./.github/actions/hardhat-cache`
+  - Esempio minimo:
+    - `- name: Hardhat cache` / `uses: ./.github/actions/hardhat-cache`
+
+La chiave di cache include `package-lock.json`, `hardhat.config.js` e tutti i file in `contracts/**/*.sol`, così le modifiche al codice o alle dipendenze invalidano correttamente la cache.
+
+Esempio completo di job YAML che compila e testa con cache Hardhat:
+
+```yaml
+jobs:
+  hardhat-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Hardhat cache
+        uses: ./.github/actions/hardhat-cache
+      - name: Install deps
+        run: npm ci
+      - name: Compile
+        run: npx hardhat compile
+      - name: Test
+        run: npm test --silent
+```
+
+Esempio job Slither che riusa la stessa cache prima della compilazione:
+
+```yaml
+jobs:
+  slither-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Hardhat cache
+        uses: ./.github/actions/hardhat-cache
+      - name: Install deps
+        run: npm ci
+      - name: Compile (Hardhat)
+        run: npx hardhat compile
+      - name: Run Slither
+        uses: crytic/slither-action@v0.3.1
+        with:
+          slither-args: "--ignore-compile --config-file .slither.json ."
+```
+
 ## Caratteristiche principali
 
 - Standard ERC‑1155 upgradeable con `ERC1155Supply`.
@@ -45,6 +108,25 @@ Nota: sostituisci `OWNER/REPO` nell’URL del badge con l’organizzazione e il 
 ## Licenza
 
 MIT. Copyright © 2023‑2025 Marcello Stanca.
+
+## Indirizzi di deploy e verifica
+
+Questa versione dello smart contract fa parte di un ecosistema interconnesso con il contratto modulare e aggiornabile "LHILecceNFT Tandem".
+
+- **Proxy ERC-1155**: `0xF96ab75dEf75945e3E4a62E918468d49DaC97598`
+- **Implementation (LHILecceNFT Tandem)**: `0xB859f421030248955F3211E9CFA9D1CCDE1CBd34`
+
+Il file flatten aggiornato per la verifica su Polygonscan è `flat_LHILecceNFTUpgradeable.sol`.
+
+### Verifica su Polygonscan
+
+Per verificare l'implementazione su Polygonscan:
+1. Apri la pagina dell'implementation (`0xB859f421030248955F3211E9CFA9D1CCDE1CBd34`) su Polygonscan.
+2. Seleziona "Verify and Publish" e carica il file `flat_LHILecceNFTUpgradeable.sol`.
+3. Imposta il compilatore su Solidity 0.8.26 e la licenza su MIT.
+4. Assicurati che l'intestazione del flatten sia aggiornata alla data odierna (20 agosto 2025).
+
+**Nota:** Questo smart contract interagisce e si integra con altri moduli dell’ecosistema LHI Lecce NFT.
 
 ## Perché Polygon
 

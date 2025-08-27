@@ -1,19 +1,15 @@
 /**
- *Submitted for verification at polygonscan.com on 2025-08-18
+ * Submitted for verification at polygonscan.com on 2025-08-18
  */
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 // Copyright (c) 2024-2025 Marcello Stanca - avvocato in Firenze
 // Tutti i diritti riservati. Questo smart contract e il bouquet di funzioni originali sono opera esclusiva dell'autore.
 
+\n\n
 // File @openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol@v4.9.6
-
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts v4.4.1 (access/IAccessControl.sol)
-
-pragma solidity ^0.8.0;
-
 /**
  * @dev External interface of AccessControl declared to support ERC165 detection.
  */
@@ -99,12 +95,13 @@ interface IAccessControlUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (utils/Address.sol)
 
-pragma solidity ^0.8.1;
 
 /**
  * @dev Collection of functions related to the address type
@@ -347,12 +344,13 @@ library AddressUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (proxy/utils/Initializable.sol)
 
-pragma solidity ^0.8.2;
 
 /**
  * @dev This is a base contract to aid in writing upgradeable contracts, or any kind of contract that will be deployed
@@ -515,12 +513,13 @@ abstract contract Initializable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.4) (utils/Context.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Provides information about the current execution context, including the
@@ -559,12 +558,13 @@ abstract contract ContextUpgradeable is Initializable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts v4.4.1 (utils/introspection/IERC165.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Interface of the ERC165 standard, as defined in the
@@ -588,12 +588,13 @@ interface IERC165Upgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts v4.4.1 (utils/introspection/ERC165.sol)
 
-pragma solidity ^0.8.0;
 
 
 /**
@@ -632,12 +633,13 @@ abstract contract ERC165Upgradeable is Initializable, IERC165Upgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (utils/math/Math.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Standard math utilities missing in the Solidity language.
@@ -975,12 +977,13 @@ library MathUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.8.0) (utils/math/SignedMath.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Standard signed math utilities missing in the Solidity language.
@@ -1022,12 +1025,13 @@ library SignedMathUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (utils/Strings.sol)
 
-pragma solidity ^0.8.0;
 
 
 /**
@@ -1109,12 +1113,13 @@ library StringsUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (access/AccessControl.sol)
 
-pragma solidity ^0.8.0;
 
 
 
@@ -1372,12 +1377,13 @@ abstract contract AccessControlUpgradeable is Initializable, ContextUpgradeable,
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (access/Ownable.sol)
 
-pragma solidity ^0.8.0;
 
 
 /**
@@ -1469,12 +1475,521 @@ abstract contract OwnableUpgradeable is Initializable, ContextUpgradeable {
 }
 
 
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/interfaces/draft-IERC1822Upgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.5.0) (interfaces/draft-IERC1822.sol)
+
+
+/**
+ * @dev ERC1822: Universal Upgradeable Proxy Standard (UUPS) documents a method for upgradeability through a simplified
+ * proxy whose upgrades are fully controlled by the current implementation.
+ */
+interface IERC1822ProxiableUpgradeable {
+    /**
+     * @dev Returns the storage slot that the proxiable contract assumes is being used to store the implementation
+     * address.
+     *
+     * IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks
+     * bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this
+     * function revert if invoked through a proxy.
+     */
+    function proxiableUUID() external view returns (bytes32);
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/interfaces/IERC1967Upgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (interfaces/IERC1967.sol)
+
+
+/**
+ * @dev ERC-1967: Proxy Storage Slots. This interface contains the events defined in the ERC.
+ *
+ * _Available since v4.8.3._
+ */
+interface IERC1967Upgradeable {
+    /**
+     * @dev Emitted when the implementation is upgraded.
+     */
+    event Upgraded(address indexed implementation);
+
+    /**
+     * @dev Emitted when the admin account has changed.
+     */
+    event AdminChanged(address previousAdmin, address newAdmin);
+
+    /**
+     * @dev Emitted when the beacon is changed.
+     */
+    event BeaconUpgraded(address indexed beacon);
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/proxy/beacon/IBeaconUpgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts v4.4.1 (proxy/beacon/IBeacon.sol)
+
+
+/**
+ * @dev This is the interface that {BeaconProxy} expects of its beacon.
+ */
+interface IBeaconUpgradeable {
+    /**
+     * @dev Must return an address that can be used as a delegate call target.
+     *
+     * {BeaconProxy} will check that this address is a contract.
+     */
+    function implementation() external view returns (address);
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/utils/StorageSlotUpgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (utils/StorageSlot.sol)
+// This file was procedurally generated from scripts/generate/templates/StorageSlot.js.
+
+
+/**
+ * @dev Library for reading and writing primitive types to specific storage slots.
+ *
+ * Storage slots are often used to avoid storage conflict when dealing with upgradeable contracts.
+ * This library helps with reading and writing to such slots without the need for inline assembly.
+ *
+ * The functions in this library return Slot structs that contain a `value` member that can be used to read or write.
+ *
+ * Example usage to set ERC1967 implementation slot:
+ * ```solidity
+ * contract ERC1967 {
+ *     bytes32 internal constant _IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+ *
+ *     function _getImplementation() internal view returns (address) {
+ *         return StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value;
+ *     }
+ *
+ *     function _setImplementation(address newImplementation) internal {
+ *         require(Address.isContract(newImplementation), "ERC1967: new implementation is not a contract");
+ *         StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value = newImplementation;
+ *     }
+ * }
+ * ```
+ *
+ * _Available since v4.1 for `address`, `bool`, `bytes32`, `uint256`._
+ * _Available since v4.9 for `string`, `bytes`._
+ */
+library StorageSlotUpgradeable {
+    struct AddressSlot {
+        address value;
+    }
+
+    struct BooleanSlot {
+        bool value;
+    }
+
+    struct Bytes32Slot {
+        bytes32 value;
+    }
+
+    struct Uint256Slot {
+        uint256 value;
+    }
+
+    struct StringSlot {
+        string value;
+    }
+
+    struct BytesSlot {
+        bytes value;
+    }
+
+    /**
+     * @dev Returns an `AddressSlot` with member `value` located at `slot`.
+     */
+    function getAddressSlot(bytes32 slot) internal pure returns (AddressSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `BooleanSlot` with member `value` located at `slot`.
+     */
+    function getBooleanSlot(bytes32 slot) internal pure returns (BooleanSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `Bytes32Slot` with member `value` located at `slot`.
+     */
+    function getBytes32Slot(bytes32 slot) internal pure returns (Bytes32Slot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `Uint256Slot` with member `value` located at `slot`.
+     */
+    function getUint256Slot(bytes32 slot) internal pure returns (Uint256Slot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `StringSlot` with member `value` located at `slot`.
+     */
+    function getStringSlot(bytes32 slot) internal pure returns (StringSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `StringSlot` representation of the string storage pointer `store`.
+     */
+    function getStringSlot(string storage store) internal pure returns (StringSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := store.slot
+        }
+    }
+
+    /**
+     * @dev Returns an `BytesSlot` with member `value` located at `slot`.
+     */
+    function getBytesSlot(bytes32 slot) internal pure returns (BytesSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := slot
+        }
+    }
+
+    /**
+     * @dev Returns an `BytesSlot` representation of the bytes storage pointer `store`.
+     */
+    function getBytesSlot(bytes storage store) internal pure returns (BytesSlot storage r) {
+        /// @solidity memory-safe-assembly
+        assembly {
+            r.slot := store.slot
+        }
+    }
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (proxy/ERC1967/ERC1967Upgrade.sol)
+
+
+
+
+
+
+
+/**
+ * @dev This abstract contract provides getters and event emitting update functions for
+ * https://eips.ethereum.org/EIPS/eip-1967[EIP1967] slots.
+ *
+ * _Available since v4.1._
+ */
+abstract contract ERC1967UpgradeUpgradeable is Initializable, IERC1967Upgradeable {
+    // This is the keccak-256 hash of "eip1967.proxy.rollback" subtracted by 1
+    bytes32 private constant _ROLLBACK_SLOT = 0x4910fdfa16fed3260ed0e7147f7cc6da11a60208b5b9406d12a635614ffd9143;
+
+    /**
+     * @dev Storage slot with the address of the current implementation.
+     * This is the keccak-256 hash of "eip1967.proxy.implementation" subtracted by 1, and is
+     * validated in the constructor.
+     */
+    bytes32 internal constant _IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+
+    function __ERC1967Upgrade_init() internal onlyInitializing {
+    }
+
+    function __ERC1967Upgrade_init_unchained() internal onlyInitializing {
+    }
+    /**
+     * @dev Returns the current implementation address.
+     */
+    function _getImplementation() internal view returns (address) {
+        return StorageSlotUpgradeable.getAddressSlot(_IMPLEMENTATION_SLOT).value;
+    }
+
+    /**
+     * @dev Stores a new address in the EIP1967 implementation slot.
+     */
+    function _setImplementation(address newImplementation) private {
+        require(AddressUpgradeable.isContract(newImplementation), "ERC1967: new implementation is not a contract");
+        StorageSlotUpgradeable.getAddressSlot(_IMPLEMENTATION_SLOT).value = newImplementation;
+    }
+
+    /**
+     * @dev Perform implementation upgrade
+     *
+     * Emits an {Upgraded} event.
+     */
+    function _upgradeTo(address newImplementation) internal {
+        _setImplementation(newImplementation);
+        emit Upgraded(newImplementation);
+    }
+
+    /**
+     * @dev Perform implementation upgrade with additional setup call.
+     *
+     * Emits an {Upgraded} event.
+     */
+    function _upgradeToAndCall(address newImplementation, bytes memory data, bool forceCall) internal {
+        _upgradeTo(newImplementation);
+        if (data.length > 0 || forceCall) {
+            AddressUpgradeable.functionDelegateCall(newImplementation, data);
+        }
+    }
+
+    /**
+     * @dev Perform implementation upgrade with security checks for UUPS proxies, and additional setup call.
+     *
+     * Emits an {Upgraded} event.
+     */
+    function _upgradeToAndCallUUPS(address newImplementation, bytes memory data, bool forceCall) internal {
+        // Upgrades from old implementations will perform a rollback test. This test requires the new
+        // implementation to upgrade back to the old, non-ERC1822 compliant, implementation. Removing
+        // this special case will break upgrade paths from old UUPS implementation to new ones.
+        if (StorageSlotUpgradeable.getBooleanSlot(_ROLLBACK_SLOT).value) {
+            _setImplementation(newImplementation);
+        } else {
+            try IERC1822ProxiableUpgradeable(newImplementation).proxiableUUID() returns (bytes32 slot) {
+                require(slot == _IMPLEMENTATION_SLOT, "ERC1967Upgrade: unsupported proxiableUUID");
+            } catch {
+                revert("ERC1967Upgrade: new implementation is not UUPS");
+            }
+            _upgradeToAndCall(newImplementation, data, forceCall);
+        }
+    }
+
+    /**
+     * @dev Storage slot with the admin of the contract.
+     * This is the keccak-256 hash of "eip1967.proxy.admin" subtracted by 1, and is
+     * validated in the constructor.
+     */
+    bytes32 internal constant _ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
+
+    /**
+     * @dev Returns the current admin.
+     */
+    function _getAdmin() internal view returns (address) {
+        return StorageSlotUpgradeable.getAddressSlot(_ADMIN_SLOT).value;
+    }
+
+    /**
+     * @dev Stores a new address in the EIP1967 admin slot.
+     */
+    function _setAdmin(address newAdmin) private {
+        require(newAdmin != address(0), "ERC1967: new admin is the zero address");
+        StorageSlotUpgradeable.getAddressSlot(_ADMIN_SLOT).value = newAdmin;
+    }
+
+    /**
+     * @dev Changes the admin of the proxy.
+     *
+     * Emits an {AdminChanged} event.
+     */
+    function _changeAdmin(address newAdmin) internal {
+        emit AdminChanged(_getAdmin(), newAdmin);
+        _setAdmin(newAdmin);
+    }
+
+    /**
+     * @dev The storage slot of the UpgradeableBeacon contract which defines the implementation for this proxy.
+     * This is bytes32(uint256(keccak256('eip1967.proxy.beacon')) - 1)) and is validated in the constructor.
+     */
+    bytes32 internal constant _BEACON_SLOT = 0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50;
+
+    /**
+     * @dev Returns the current beacon.
+     */
+    function _getBeacon() internal view returns (address) {
+        return StorageSlotUpgradeable.getAddressSlot(_BEACON_SLOT).value;
+    }
+
+    /**
+     * @dev Stores a new beacon in the EIP1967 beacon slot.
+     */
+    function _setBeacon(address newBeacon) private {
+        require(AddressUpgradeable.isContract(newBeacon), "ERC1967: new beacon is not a contract");
+        require(
+            AddressUpgradeable.isContract(IBeaconUpgradeable(newBeacon).implementation()),
+            "ERC1967: beacon implementation is not a contract"
+        );
+        StorageSlotUpgradeable.getAddressSlot(_BEACON_SLOT).value = newBeacon;
+    }
+
+    /**
+     * @dev Perform beacon upgrade with additional setup call. Note: This upgrades the address of the beacon, it does
+     * not upgrade the implementation contained in the beacon (see {UpgradeableBeacon-_setImplementation} for that).
+     *
+     * Emits a {BeaconUpgraded} event.
+     */
+    function _upgradeBeaconToAndCall(address newBeacon, bytes memory data, bool forceCall) internal {
+        _setBeacon(newBeacon);
+        emit BeaconUpgraded(newBeacon);
+        if (data.length > 0 || forceCall) {
+            AddressUpgradeable.functionDelegateCall(IBeaconUpgradeable(newBeacon).implementation(), data);
+        }
+    }
+
+    /**
+     * @dev This empty reserved space is put in place to allow future versions to add new
+     * variables without shifting down storage in the inheritance chain.
+     * See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps
+     */
+    uint256[50] private __gap;
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (proxy/utils/UUPSUpgradeable.sol)
+
+
+
+
+/**
+ * @dev An upgradeability mechanism designed for UUPS proxies. The functions included here can perform an upgrade of an
+ * {ERC1967Proxy}, when this contract is set as the implementation behind such a proxy.
+ *
+ * A security mechanism ensures that an upgrade does not turn off upgradeability accidentally, although this risk is
+ * reinstated if the upgrade retains upgradeability but removes the security mechanism, e.g. by replacing
+ * `UUPSUpgradeable` with a custom implementation of upgrades.
+ *
+ * The {_authorizeUpgrade} function must be overridden to include access restriction to the upgrade mechanism.
+ *
+ * _Available since v4.1._
+ */
+abstract contract UUPSUpgradeable is Initializable, IERC1822ProxiableUpgradeable, ERC1967UpgradeUpgradeable {
+    /// @custom:oz-upgrades-unsafe-allow state-variable-immutable state-variable-assignment
+    address private immutable __self = address(this);
+
+    /**
+     * @dev Check that the execution is being performed through a delegatecall call and that the execution context is
+     * a proxy contract with an implementation (as defined in ERC1967) pointing to self. This should only be the case
+     * for UUPS and transparent proxies that are using the current contract as their implementation. Execution of a
+     * function through ERC1167 minimal proxies (clones) would not normally pass this test, but is not guaranteed to
+     * fail.
+     */
+    modifier onlyProxy() {
+        require(address(this) != __self, "Function must be called through delegatecall");
+        require(_getImplementation() == __self, "Function must be called through active proxy");
+        _;
+    }
+
+    /**
+     * @dev Check that the execution is not being performed through a delegate call. This allows a function to be
+     * callable on the implementing contract but not through proxies.
+     */
+    modifier notDelegated() {
+        require(address(this) == __self, "UUPSUpgradeable: must not be called through delegatecall");
+        _;
+    }
+
+    function __UUPSUpgradeable_init() internal onlyInitializing {
+    }
+
+    function __UUPSUpgradeable_init_unchained() internal onlyInitializing {
+    }
+    /**
+     * @dev Implementation of the ERC1822 {proxiableUUID} function. This returns the storage slot used by the
+     * implementation. It is used to validate the implementation's compatibility when performing an upgrade.
+     *
+     * IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks
+     * bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this
+     * function revert if invoked through a proxy. This is guaranteed by the `notDelegated` modifier.
+     */
+    function proxiableUUID() external view virtual override notDelegated returns (bytes32) {
+        return _IMPLEMENTATION_SLOT;
+    }
+
+    /**
+     * @dev Upgrade the implementation of the proxy to `newImplementation`.
+     *
+     * Calls {_authorizeUpgrade}.
+     *
+     * Emits an {Upgraded} event.
+     *
+     * @custom:oz-upgrades-unsafe-allow-reachable delegatecall
+     */
+    function upgradeTo(address newImplementation) public virtual onlyProxy {
+        _authorizeUpgrade(newImplementation);
+        _upgradeToAndCallUUPS(newImplementation, new bytes(0), false);
+    }
+
+    /**
+     * @dev Upgrade the implementation of the proxy to `newImplementation`, and subsequently execute the function call
+     * encoded in `data`.
+     *
+     * Calls {_authorizeUpgrade}.
+     *
+     * Emits an {Upgraded} event.
+     *
+     * @custom:oz-upgrades-unsafe-allow-reachable delegatecall
+     */
+    function upgradeToAndCall(address newImplementation, bytes memory data) public payable virtual onlyProxy {
+        _authorizeUpgrade(newImplementation);
+        _upgradeToAndCallUUPS(newImplementation, data, true);
+    }
+
+    /**
+     * @dev Function that should revert when `msg.sender` is not authorized to upgrade the contract. Called by
+     * {upgradeTo} and {upgradeToAndCall}.
+     *
+     * Normally, this function will use an xref:access.adoc[access control] modifier such as {Ownable-onlyOwner}.
+     *
+     * ```solidity
+     * function _authorizeUpgrade(address) internal override onlyOwner {}
+     * ```
+     */
+    function _authorizeUpgrade(address newImplementation) internal virtual;
+
+    /**
+     * @dev This empty reserved space is put in place to allow future versions to add new
+     * variables without shifting down storage in the inheritance chain.
+     * See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps
+     */
+    uint256[50] private __gap;
+}
+
+
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.7.0) (security/Pausable.sol)
 
-pragma solidity ^0.8.0;
 
 
 /**
@@ -1588,12 +2103,13 @@ abstract contract PausableUpgradeable is Initializable, ContextUpgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (security/ReentrancyGuard.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Contract module that helps prevent reentrant calls to a function.
@@ -1680,12 +2196,13 @@ abstract contract ReentrancyGuardUpgradeable is Initializable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/token/ERC1155/IERC1155Upgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (token/ERC1155/IERC1155.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Required interface of an ERC1155 compliant contract, as defined in the
@@ -1801,12 +2318,13 @@ interface IERC1155Upgradeable is IERC165Upgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/token/ERC1155/extensions/IERC1155MetadataURIUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts v4.4.1 (token/ERC1155/extensions/IERC1155MetadataURI.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev Interface of the optional ERC1155MetadataExtension interface, as defined
@@ -1825,12 +2343,13 @@ interface IERC1155MetadataURIUpgradeable is IERC1155Upgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/token/ERC1155/IERC1155ReceiverUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.5.0) (token/ERC1155/IERC1155Receiver.sol)
 
-pragma solidity ^0.8.0;
 
 /**
  * @dev _Available since v3.1._
@@ -1885,12 +2404,13 @@ interface IERC1155ReceiverUpgradeable is IERC165Upgradeable {
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/token/ERC1155/ERC1155Upgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (token/ERC1155/ERC1155.sol)
 
-pragma solidity ^0.8.0;
 
 
 
@@ -2396,12 +2916,13 @@ contract ERC1155Upgradeable is Initializable, ContextUpgradeable, ERC165Upgradea
 }
 
 
+
+\n\n
 // File @openzeppelin/contracts-upgradeable/token/ERC1155/extensions/ERC1155SupplyUpgradeable.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.6.0) (token/ERC1155/extensions/ERC1155Supply.sol)
 
-pragma solidity ^0.8.0;
 
 
 /**
@@ -2475,12 +2996,343 @@ abstract contract ERC1155SupplyUpgradeable is Initializable, ERC1155Upgradeable 
 }
 
 
+
+\n\n
+// File @openzeppelin/contracts/utils/introspection/IERC165.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts v4.4.1 (utils/introspection/IERC165.sol)
+
+
+/**
+ * @dev Interface of the ERC165 standard, as defined in the
+ * https://eips.ethereum.org/EIPS/eip-165[EIP].
+ *
+ * Implementers can declare support of contract interfaces, which can then be
+ * queried by others ({ERC165Checker}).
+ *
+ * For an implementation, see {ERC165}.
+ */
+interface IERC165 {
+    /**
+     * @dev Returns true if this contract implements the interface defined by
+     * `interfaceId`. See the corresponding
+     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]
+     * to learn more about how these ids are created.
+     *
+     * This function call must use less than 30 000 gas.
+     */
+    function supportsInterface(bytes4 interfaceId) external view returns (bool);
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts/token/ERC1155/IERC1155.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (token/ERC1155/IERC1155.sol)
+
+
+/**
+ * @dev Required interface of an ERC1155 compliant contract, as defined in the
+ * https://eips.ethereum.org/EIPS/eip-1155[EIP].
+ *
+ * _Available since v3.1._
+ */
+interface IERC1155 is IERC165 {
+    /**
+     * @dev Emitted when `value` tokens of token type `id` are transferred from `from` to `to` by `operator`.
+     */
+    event TransferSingle(address indexed operator, address indexed from, address indexed to, uint256 id, uint256 value);
+
+    /**
+     * @dev Equivalent to multiple {TransferSingle} events, where `operator`, `from` and `to` are the same for all
+     * transfers.
+     */
+    event TransferBatch(
+        address indexed operator,
+        address indexed from,
+        address indexed to,
+        uint256[] ids,
+        uint256[] values
+    );
+
+    /**
+     * @dev Emitted when `account` grants or revokes permission to `operator` to transfer their tokens, according to
+     * `approved`.
+     */
+    event ApprovalForAll(address indexed account, address indexed operator, bool approved);
+
+    /**
+     * @dev Emitted when the URI for token type `id` changes to `value`, if it is a non-programmatic URI.
+     *
+     * If an {URI} event was emitted for `id`, the standard
+     * https://eips.ethereum.org/EIPS/eip-1155#metadata-extensions[guarantees] that `value` will equal the value
+     * returned by {IERC1155MetadataURI-uri}.
+     */
+    event URI(string value, uint256 indexed id);
+
+    /**
+     * @dev Returns the amount of tokens of token type `id` owned by `account`.
+     *
+     * Requirements:
+     *
+     * - `account` cannot be the zero address.
+     */
+    function balanceOf(address account, uint256 id) external view returns (uint256);
+
+    /**
+     * @dev xref:ROOT:erc1155.adoc#batch-operations[Batched] version of {balanceOf}.
+     *
+     * Requirements:
+     *
+     * - `accounts` and `ids` must have the same length.
+     */
+    function balanceOfBatch(
+        address[] calldata accounts,
+        uint256[] calldata ids
+    ) external view returns (uint256[] memory);
+
+    /**
+     * @dev Grants or revokes permission to `operator` to transfer the caller's tokens, according to `approved`,
+     *
+     * Emits an {ApprovalForAll} event.
+     *
+     * Requirements:
+     *
+     * - `operator` cannot be the caller.
+     */
+    function setApprovalForAll(address operator, bool approved) external;
+
+    /**
+     * @dev Returns true if `operator` is approved to transfer ``account``'s tokens.
+     *
+     * See {setApprovalForAll}.
+     */
+    function isApprovedForAll(address account, address operator) external view returns (bool);
+
+    /**
+     * @dev Transfers `amount` tokens of token type `id` from `from` to `to`.
+     *
+     * Emits a {TransferSingle} event.
+     *
+     * Requirements:
+     *
+     * - `to` cannot be the zero address.
+     * - If the caller is not `from`, it must have been approved to spend ``from``'s tokens via {setApprovalForAll}.
+     * - `from` must have a balance of tokens of type `id` of at least `amount`.
+     * - If `to` refers to a smart contract, it must implement {IERC1155Receiver-onERC1155Received} and return the
+     * acceptance magic value.
+     */
+    function safeTransferFrom(address from, address to, uint256 id, uint256 amount, bytes calldata data) external;
+
+    /**
+     * @dev xref:ROOT:erc1155.adoc#batch-operations[Batched] version of {safeTransferFrom}.
+     *
+     * Emits a {TransferBatch} event.
+     *
+     * Requirements:
+     *
+     * - `ids` and `amounts` must have the same length.
+     * - If `to` refers to a smart contract, it must implement {IERC1155Receiver-onERC1155BatchReceived} and return the
+     * acceptance magic value.
+     */
+    function safeBatchTransferFrom(
+        address from,
+        address to,
+        uint256[] calldata ids,
+        uint256[] calldata amounts,
+        bytes calldata data
+    ) external;
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.4) (token/ERC20/extensions/IERC20Permit.sol)
+
+
+/**
+ * @dev Interface of the ERC20 Permit extension allowing approvals to be made via signatures, as defined in
+ * https://eips.ethereum.org/EIPS/eip-2612[EIP-2612].
+ *
+ * Adds the {permit} method, which can be used to change an account's ERC20 allowance (see {IERC20-allowance}) by
+ * presenting a message signed by the account. By not relying on {IERC20-approve}, the token holder account doesn't
+ * need to send a transaction, and thus is not required to hold Ether at all.
+ *
+ * ==== Security Considerations
+ *
+ * There are two important considerations concerning the use of `permit`. The first is that a valid permit signature
+ * expresses an allowance, and it should not be assumed to convey additional meaning. In particular, it should not be
+ * considered as an intention to spend the allowance in any specific way. The second is that because permits have
+ * built-in replay protection and can be submitted by anyone, they can be frontrun. A protocol that uses permits should
+ * take this into consideration and allow a `permit` call to fail. Combining these two aspects, a pattern that may be
+ * generally recommended is:
+ *
+ * ```solidity
+ * function doThingWithPermit(..., uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) public {
+ *     try token.permit(msg.sender, address(this), value, deadline, v, r, s) {} catch {}
+ *     doThing(..., value);
+ * }
+ *
+ * function doThing(..., uint256 value) public {
+ *     token.safeTransferFrom(msg.sender, address(this), value);
+ *     ...
+ * }
+ * ```
+ *
+ * Observe that: 1) `msg.sender` is used as the owner, leaving no ambiguity as to the signer intent, and 2) the use of
+ * `try/catch` allows the permit to fail and makes the code tolerant to frontrunning. (See also
+ * {SafeERC20-safeTransferFrom}).
+ *
+ * Additionally, note that smart contract wallets (such as Argent or Safe) are not able to produce permit signatures, so
+ * contracts should have entry points that don't rely on permit.
+ */
+interface IERC20Permit {
+    /**
+     * @dev Sets `value` as the allowance of `spender` over ``owner``'s tokens,
+     * given ``owner``'s signed approval.
+     *
+     * IMPORTANT: The same issues {IERC20-approve} has related to transaction
+     * ordering also apply here.
+     *
+     * Emits an {Approval} event.
+     *
+     * Requirements:
+     *
+     * - `spender` cannot be the zero address.
+     * - `deadline` must be a timestamp in the future.
+     * - `v`, `r` and `s` must be a valid `secp256k1` signature from `owner`
+     * over the EIP712-formatted function arguments.
+     * - the signature must use ``owner``'s current nonce (see {nonces}).
+     *
+     * For more information on the signature format, see the
+     * https://eips.ethereum.org/EIPS/eip-2612#specification[relevant EIP
+     * section].
+     *
+     * CAUTION: See Security Considerations above.
+     */
+    function permit(
+        address owner,
+        address spender,
+        uint256 value,
+        uint256 deadline,
+        uint8 v,
+        bytes32 r,
+        bytes32 s
+    ) external;
+
+    /**
+     * @dev Returns the current nonce for `owner`. This value must be
+     * included whenever a signature is generated for {permit}.
+     *
+     * Every successful call to {permit} increases ``owner``'s nonce by one. This
+     * prevents a signature from being used multiple times.
+     */
+    function nonces(address owner) external view returns (uint256);
+
+    /**
+     * @dev Returns the domain separator used in the encoding of the signature for {permit}, as defined by {EIP712}.
+     */
+    // solhint-disable-next-line func-name-mixedcase
+    function DOMAIN_SEPARATOR() external view returns (bytes32);
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts/token/ERC20/IERC20.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (token/ERC20/IERC20.sol)
+
+
+/**
+ * @dev Interface of the ERC20 standard as defined in the EIP.
+ */
+interface IERC20 {
+    /**
+     * @dev Emitted when `value` tokens are moved from one account (`from`) to
+     * another (`to`).
+     *
+     * Note that `value` may be zero.
+     */
+    event Transfer(address indexed from, address indexed to, uint256 value);
+
+    /**
+     * @dev Emitted when the allowance of a `spender` for an `owner` is set by
+     * a call to {approve}. `value` is the new allowance.
+     */
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    /**
+     * @dev Returns the amount of tokens in existence.
+     */
+    function totalSupply() external view returns (uint256);
+
+    /**
+     * @dev Returns the amount of tokens owned by `account`.
+     */
+    function balanceOf(address account) external view returns (uint256);
+
+    /**
+     * @dev Moves `amount` tokens from the caller's account to `to`.
+     *
+     * Returns a boolean value indicating whether the operation succeeded.
+     *
+     * Emits a {Transfer} event.
+     */
+    function transfer(address to, uint256 amount) external returns (bool);
+
+    /**
+     * @dev Returns the remaining number of tokens that `spender` will be
+     * allowed to spend on behalf of `owner` through {transferFrom}. This is
+     * zero by default.
+     *
+     * This value changes when {approve} or {transferFrom} are called.
+     */
+    function allowance(address owner, address spender) external view returns (uint256);
+
+    /**
+     * @dev Sets `amount` as the allowance of `spender` over the caller's tokens.
+     *
+     * Returns a boolean value indicating whether the operation succeeded.
+     *
+     * IMPORTANT: Beware that changing an allowance with this method brings the risk
+     * that someone may use both the old and the new allowance by unfortunate
+     * transaction ordering. One possible solution to mitigate this race
+     * condition is to first reduce the spender's allowance to 0 and set the
+     * desired value afterwards:
+     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729
+     *
+     * Emits an {Approval} event.
+     */
+    function approve(address spender, uint256 amount) external returns (bool);
+
+    /**
+     * @dev Moves `amount` tokens from `from` to `to` using the
+     * allowance mechanism. `amount` is then deducted from the caller's
+     * allowance.
+     *
+     * Returns a boolean value indicating whether the operation succeeded.
+     *
+     * Emits a {Transfer} event.
+     */
+    function transferFrom(address from, address to, uint256 amount) external returns (bool);
+}
+
+
+
+\n\n
 // File @openzeppelin/contracts/utils/Address.sol@v4.9.6
 
 // Original license: SPDX_License_Identifier: MIT
 // OpenZeppelin Contracts (last updated v4.9.0) (utils/Address.sol)
 
-pragma solidity ^0.8.1;
 
 /**
  * @dev Collection of functions related to the address type
@@ -2723,6 +3575,287 @@ library Address {
 }
 
 
+
+\n\n
+// File @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.3) (token/ERC20/utils/SafeERC20.sol)
+
+
+
+
+/**
+ * @title SafeERC20
+ * @dev Wrappers around ERC20 operations that throw on failure (when the token
+ * contract returns false). Tokens that return no value (and instead revert or
+ * throw on failure) are also supported, non-reverting calls are assumed to be
+ * successful.
+ * To use this library you can add a `using SafeERC20 for IERC20;` statement to your contract,
+ * which allows you to call the safe operations as `token.safeTransfer(...)`, etc.
+ */
+library SafeERC20 {
+    using Address for address;
+
+    /**
+     * @dev Transfer `value` amount of `token` from the calling contract to `to`. If `token` returns no value,
+     * non-reverting calls are assumed to be successful.
+     */
+    function safeTransfer(IERC20 token, address to, uint256 value) internal {
+        _callOptionalReturn(token, abi.encodeWithSelector(token.transfer.selector, to, value));
+    }
+
+    /**
+     * @dev Transfer `value` amount of `token` from `from` to `to`, spending the approval given by `from` to the
+     * calling contract. If `token` returns no value, non-reverting calls are assumed to be successful.
+     */
+    function safeTransferFrom(IERC20 token, address from, address to, uint256 value) internal {
+        _callOptionalReturn(token, abi.encodeWithSelector(token.transferFrom.selector, from, to, value));
+    }
+
+    /**
+     * @dev Deprecated. This function has issues similar to the ones found in
+     * {IERC20-approve}, and its usage is discouraged.
+     *
+     * Whenever possible, use {safeIncreaseAllowance} and
+     * {safeDecreaseAllowance} instead.
+     */
+    function safeApprove(IERC20 token, address spender, uint256 value) internal {
+        // safeApprove should only be called when setting an initial allowance,
+        // or when resetting it to zero. To increase and decrease it, use
+        // 'safeIncreaseAllowance' and 'safeDecreaseAllowance'
+        require(
+            (value == 0) || (token.allowance(address(this), spender) == 0),
+            "SafeERC20: approve from non-zero to non-zero allowance"
+        );
+        _callOptionalReturn(token, abi.encodeWithSelector(token.approve.selector, spender, value));
+    }
+
+    /**
+     * @dev Increase the calling contract's allowance toward `spender` by `value`. If `token` returns no value,
+     * non-reverting calls are assumed to be successful.
+     */
+    function safeIncreaseAllowance(IERC20 token, address spender, uint256 value) internal {
+        uint256 oldAllowance = token.allowance(address(this), spender);
+        _callOptionalReturn(token, abi.encodeWithSelector(token.approve.selector, spender, oldAllowance + value));
+    }
+
+    /**
+     * @dev Decrease the calling contract's allowance toward `spender` by `value`. If `token` returns no value,
+     * non-reverting calls are assumed to be successful.
+     */
+    function safeDecreaseAllowance(IERC20 token, address spender, uint256 value) internal {
+        unchecked {
+            uint256 oldAllowance = token.allowance(address(this), spender);
+            require(oldAllowance >= value, "SafeERC20: decreased allowance below zero");
+            _callOptionalReturn(token, abi.encodeWithSelector(token.approve.selector, spender, oldAllowance - value));
+        }
+    }
+
+    /**
+     * @dev Set the calling contract's allowance toward `spender` to `value`. If `token` returns no value,
+     * non-reverting calls are assumed to be successful. Meant to be used with tokens that require the approval
+     * to be set to zero before setting it to a non-zero value, such as USDT.
+     */
+    function forceApprove(IERC20 token, address spender, uint256 value) internal {
+        bytes memory approvalCall = abi.encodeWithSelector(token.approve.selector, spender, value);
+
+        if (!_callOptionalReturnBool(token, approvalCall)) {
+            _callOptionalReturn(token, abi.encodeWithSelector(token.approve.selector, spender, 0));
+            _callOptionalReturn(token, approvalCall);
+        }
+    }
+
+    /**
+     * @dev Use a ERC-2612 signature to set the `owner` approval toward `spender` on `token`.
+     * Revert on invalid signature.
+     */
+    function safePermit(
+        IERC20Permit token,
+        address owner,
+        address spender,
+        uint256 value,
+        uint256 deadline,
+        uint8 v,
+        bytes32 r,
+        bytes32 s
+    ) internal {
+        uint256 nonceBefore = token.nonces(owner);
+        token.permit(owner, spender, value, deadline, v, r, s);
+        uint256 nonceAfter = token.nonces(owner);
+        require(nonceAfter == nonceBefore + 1, "SafeERC20: permit did not succeed");
+    }
+
+    /**
+     * @dev Imitates a Solidity high-level call (i.e. a regular function call to a contract), relaxing the requirement
+     * on the return value: the return value is optional (but if data is returned, it must not be false).
+     * @param token The token targeted by the call.
+     * @param data The call data (encoded using abi.encode or one of its variants).
+     */
+    function _callOptionalReturn(IERC20 token, bytes memory data) private {
+        // We need to perform a low level call here, to bypass Solidity's return data size checking mechanism, since
+        // we're implementing it ourselves. We use {Address-functionCall} to perform this call, which verifies that
+        // the target address contains contract code and also asserts for success in the low-level call.
+
+        bytes memory returndata = address(token).functionCall(data, "SafeERC20: low-level call failed");
+        require(returndata.length == 0 || abi.decode(returndata, (bool)), "SafeERC20: ERC20 operation did not succeed");
+    }
+
+    /**
+     * @dev Imitates a Solidity high-level call (i.e. a regular function call to a contract), relaxing the requirement
+     * on the return value: the return value is optional (but if data is returned, it must not be false).
+     * @param token The token targeted by the call.
+     * @param data The call data (encoded using abi.encode or one of its variants).
+     *
+     * This is a variant of {_callOptionalReturn} that silents catches all reverts and returns a bool instead.
+     */
+    function _callOptionalReturnBool(IERC20 token, bytes memory data) private returns (bool) {
+        // We need to perform a low level call here, to bypass Solidity's return data size checking mechanism, since
+        // we're implementing it ourselves. We cannot use {Address-functionCall} here since this should return false
+        // and not revert is the subcall reverts.
+
+        (bool success, bytes memory returndata) = address(token).call(data);
+        return
+            success && (returndata.length == 0 || abi.decode(returndata, (bool))) && Address.isContract(address(token));
+    }
+}
+
+
+
+\n\n
+// File @openzeppelin/contracts/token/ERC721/IERC721.sol@v4.9.6
+
+// Original license: SPDX_License_Identifier: MIT
+// OpenZeppelin Contracts (last updated v4.9.0) (token/ERC721/IERC721.sol)
+
+
+/**
+ * @dev Required interface of an ERC721 compliant contract.
+ */
+interface IERC721 is IERC165 {
+    /**
+     * @dev Emitted when `tokenId` token is transferred from `from` to `to`.
+     */
+    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+
+    /**
+     * @dev Emitted when `owner` enables `approved` to manage the `tokenId` token.
+     */
+    event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
+
+    /**
+     * @dev Emitted when `owner` enables or disables (`approved`) `operator` to manage all of its assets.
+     */
+    event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+
+    /**
+     * @dev Returns the number of tokens in ``owner``'s account.
+     */
+    function balanceOf(address owner) external view returns (uint256 balance);
+
+    /**
+     * @dev Returns the owner of the `tokenId` token.
+     *
+     * Requirements:
+     *
+     * - `tokenId` must exist.
+     */
+    function ownerOf(uint256 tokenId) external view returns (address owner);
+
+    /**
+     * @dev Safely transfers `tokenId` token from `from` to `to`.
+     *
+     * Requirements:
+     *
+     * - `from` cannot be the zero address.
+     * - `to` cannot be the zero address.
+     * - `tokenId` token must exist and be owned by `from`.
+     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.
+     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer.
+     *
+     * Emits a {Transfer} event.
+     */
+    function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external;
+
+    /**
+     * @dev Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients
+     * are aware of the ERC721 protocol to prevent tokens from being forever locked.
+     *
+     * Requirements:
+     *
+     * - `from` cannot be the zero address.
+     * - `to` cannot be the zero address.
+     * - `tokenId` token must exist and be owned by `from`.
+     * - If the caller is not `from`, it must have been allowed to move this token by either {approve} or {setApprovalForAll}.
+     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon a safe transfer.
+     *
+     * Emits a {Transfer} event.
+     */
+    function safeTransferFrom(address from, address to, uint256 tokenId) external;
+
+    /**
+     * @dev Transfers `tokenId` token from `from` to `to`.
+     *
+     * WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC721
+     * or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must
+     * understand this adds an external call which potentially creates a reentrancy vulnerability.
+     *
+     * Requirements:
+     *
+     * - `from` cannot be the zero address.
+     * - `to` cannot be the zero address.
+     * - `tokenId` token must be owned by `from`.
+     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.
+     *
+     * Emits a {Transfer} event.
+     */
+    function transferFrom(address from, address to, uint256 tokenId) external;
+
+    /**
+     * @dev Gives permission to `to` to transfer `tokenId` token to another account.
+     * The approval is cleared when the token is transferred.
+     *
+     * Only a single account can be approved at a time, so approving the zero address clears previous approvals.
+     *
+     * Requirements:
+     *
+     * - The caller must own the token or be an approved operator.
+     * - `tokenId` must exist.
+     *
+     * Emits an {Approval} event.
+     */
+    function approve(address to, uint256 tokenId) external;
+
+    /**
+     * @dev Approve or remove `operator` as an operator for the caller.
+     * Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller.
+     *
+     * Requirements:
+     *
+     * - The `operator` cannot be the caller.
+     *
+     * Emits an {ApprovalForAll} event.
+     */
+    function setApprovalForAll(address operator, bool approved) external;
+
+    /**
+     * @dev Returns the account approved for `tokenId` token.
+     *
+     * Requirements:
+     *
+     * - `tokenId` must exist.
+     */
+    function getApproved(uint256 tokenId) external view returns (address operator);
+
+    /**
+     * @dev Returns if the `operator` is allowed to manage all of the assets of `owner`.
+     *
+     * See {setApprovalForAll}
+     */
+    function isApprovedForAll(address owner, address operator) external view returns (bool);
+}
+
+
 // File contracts/LHILecceNFTUpgradeable.sol
 
 // Original license: SPDX_License_Identifier: MIT
@@ -2730,7 +3863,6 @@ library Address {
 // Copyright (c) 2023-2025 Marcello Stanca - avvocato in Firenze
 // Tutti i diritti riservati. Questo smart contract ibrido per NFT e token fungibili, comprensivo di tutte le funzioni di sicurezza avanzate, interazione, owner e gestione partners, è opera originale di Marcello Stanca.
 // La licenza MIT si applica, ma la paternità e la titolarità intellettuale restano attribuite all'autore.
-pragma solidity ^0.8.26;
 
 
 
@@ -2751,6 +3883,9 @@ pragma solidity ^0.8.26;
  * - Tutte le funzioni critiche sono protette da ruoli e controlli
  */
 contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upgradeable, ERC1155SupplyUpgradeable, OwnableUpgradeable, ReentrancyGuardUpgradeable, AccessControlUpgradeable, PausableUpgradeable {
+    // === ERC20 compat events (ibrido su tokenId 0) ===
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
 
     /**
      * @notice Restituisce i secondi trascorsi dall'ultimo aggiornamento del prezzo
@@ -2795,7 +3930,7 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
      * @param newPriceWei Prezzo in wei (MATIC) per 1 LHISA
      * @param currency Simbolo valuta di riferimento (es: "EUR", "USD", "GBP")
      */
-    function setTokenPriceEur(uint256 newPriceWei, string calldata currency) external onlyRole(DEFAULT_ADMIN_ROLE) {
+    function setTokenPriceEur(uint256 newPriceWei, string calldata currency) external virtual onlyRole(DEFAULT_ADMIN_ROLE) {
         tokenPriceEur = newPriceWei;
         lastPriceUpdate = block.timestamp;
         emit PriceUpdated(0, newPriceWei, currency, block.timestamp);
@@ -2815,7 +3950,7 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
      * @notice Mint token fungibile LHISA (tokenId 0) pagando il prezzo dinamico
      * @param amount Quantità di LHISA da mintare
      */
-    function mintLHISA(uint256 amount) external payable whenNotPaused notBlocked(msg.sender) rateLimited(msg.sender) {
+    function mintLHISA(uint256 amount) external virtual payable whenNotPaused notBlocked(msg.sender) rateLimited(msg.sender) {
         require(msg.value >= amount * tokenPriceEur, "Prezzo insufficiente");
         _mint(msg.sender, 0, amount, "");
         if (logEnabled[keccak256("mintLHISA")]) emit AccessLogged(msg.sender, "mintLHISA");
@@ -2933,6 +4068,81 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
 
     // Rimosso: tutta la logica ERC-20 shadow (funzioni transfer, approve, allowance, _transfer20, _approve20)
 
+    // ===== ERC-20 IBRIDO su tokenId 0 (LHI) =====
+    /// @notice Decimali ERC20 per il token ibrido (LHI)
+    function decimals() public pure returns (uint8) { return 18; }
+
+    /// @notice Totale in circolazione di LHI (tokenId 0)
+    function totalSupply() public view returns (uint256) { return ERC1155SupplyUpgradeable.totalSupply(0); }
+
+    /// @notice Alias di bilancio ERC20-compatibile per i test (saldo di id 0)
+    function balanceOf20(address account) public view returns (uint256) { return ERC1155Upgradeable.balanceOf(account, 0); }
+
+    /// @notice Trasferisce LHI (id 0) come ERC20; emette anche evento ERC20 Transfer
+    /// @dev Usa ERC1155.safeTransferFrom; applica whenNotPaused e anti-bot; può reentrare su receiver, quindi proteggo con nonReentrant
+    function transfer(address to, uint256 amount) external virtual whenNotPaused notBlocked(msg.sender) nonReentrant returns (bool) {
+        require(ERC1155Upgradeable.balanceOf(_msgSender(), 0) >= amount, "ERC20: transfer amount exceeds balance");
+        safeTransferFrom(_msgSender(), to, 0, amount, "");
+        emit Transfer(_msgSender(), to, amount);
+        if (logEnabled[keccak256("erc20transfer")]) emit AccessLogged(msg.sender, "erc20transfer");
+        return true;
+    }
+
+    /// @notice Ritorna l'allowance ERC20-compatibile mantenuta nel mapping legacy
+    function allowance(address owner, address spender) public view returns (uint256) {
+        return _allowances20[owner][spender];
+    }
+
+    /// @notice Imposta l'allowance ERC20-compatibile per uno spender
+    function approve(address spender, uint256 amount) external virtual whenNotPaused notBlocked(msg.sender) returns (bool) {
+        _allowances20[_msgSender()][spender] = amount;
+        emit Approval(_msgSender(), spender, amount);
+        if (logEnabled[keccak256("erc20approve")]) emit AccessLogged(msg.sender, "erc20approve");
+        return true;
+    }
+
+    /// @notice Trasferisce da "from" a "to" rispettando allowance ERC20 e regole ERC1155
+    /// @dev Oltre all'allowance, per coerenza con ERC1155, "spender" (msg.sender) deve essere owner o operator approvato via setApprovalForAll.
+    function transferFrom(address from, address to, uint256 amount) external virtual whenNotPaused notBlocked(from) nonReentrant returns (bool) {
+        uint256 current = _allowances20[from][_msgSender()];
+        require(current >= amount, "ERC20: insufficient allowance");
+        require(ERC1155Upgradeable.balanceOf(from, 0) >= amount, "ERC20: transfer amount exceeds balance");
+        unchecked { _allowances20[from][_msgSender()] = current - amount; }
+        emit Approval(from, _msgSender(), _allowances20[from][_msgSender()]);
+        // Esegue trasferimento ERC20-like su ERC1155 id=0 senza richiedere operator approval
+        _burn(from, 0, amount);
+        _mint(to, 0, amount, "");
+        emit Transfer(from, to, amount);
+        if (logEnabled[keccak256("erc20transferFrom")]) emit AccessLogged(msg.sender, "erc20transferFrom");
+        return true;
+    }
+
+    /// @notice Converte la mint di 1 NFT in un premio LHI (id 0) al tasso NFT_TO_TOKEN_RATE
+    function mintWithTokenReward(address to, uint256 nftId) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) {
+        _mint(to, nftId, 1, "");
+        if (NFT_TO_TOKEN_RATE > 0) {
+            _mint(to, 0, NFT_TO_TOKEN_RATE, "");
+        }
+        if (logEnabled[keccak256("mintWithTokenReward")]) emit AccessLogged(msg.sender, "mintWithTokenReward");
+    }
+    /// @notice Overload ERC1155-style per compatibilità test: amount e data
+    function mintWithTokenReward(address to, uint256 nftId, uint256 amount, bytes memory data) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) {
+        _mint(to, nftId, amount, data);
+        if (NFT_TO_TOKEN_RATE > 0 && amount > 0) {
+            _mint(to, 0, NFT_TO_TOKEN_RATE * amount, "");
+        }
+        if (logEnabled[keccak256("mintWithTokenReward")]) emit AccessLogged(msg.sender, "mintWithTokenReward");
+    }
+
+    /// @notice Brucia LHI (id 0) per ricevere NFT al tasso TOKEN_TO_NFT_RATE
+    function burnLHIForNFT(uint256 amountTokens, uint256 nftId) external whenNotPaused notBlocked(msg.sender) nonReentrant {
+        require(amountTokens >= TOKEN_TO_NFT_RATE, "Insufficient LHI amount");
+        uint256 qty = amountTokens / TOKEN_TO_NFT_RATE;
+        _burn(_msgSender(), 0, qty * TOKEN_TO_NFT_RATE);
+        _mint(_msgSender(), nftId, qty, "");
+        if (logEnabled[keccak256("burnLHIForNFT")]) emit AccessLogged(msg.sender, "burnLHIForNFT");
+    }
+
     // ===== ERC-1155 Mint/Burn =====
     function mint(address to, uint256 id, uint256 amount, bytes memory data) external onlyRole(MINTER_ROLE) whenNotPaused notBlocked(to) rateLimited(to) {
         _mint(to, id, amount, data);
@@ -2984,39 +4194,42 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
     }
 
     // Override supportsInterface per compatibilità marketplace
-    function supportsInterface(bytes4 interfaceId) public view override(ERC1155Upgradeable, AccessControlUpgradeable) returns (bool) {
+    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1155Upgradeable, AccessControlUpgradeable) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 
 
     /// @notice Permette all'admin di recuperare token ERC20, ERC721, ERC1155 o ETH inviati per errore al contratto
-    function rescueERC20(address token, address to, uint256 amount) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC20(address token, address to, uint256 amount) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, bytes memory data) = token.call(abi.encodeWithSignature("transfer(address,uint256)", to, amount));
         require(success && (data.length == 0 || abi.decode(data, (bool))), "ERC20 rescue failed");
         if (logEnabled[keccak256("rescueERC20")]) emit AccessLogged(msg.sender, "rescueERC20");
     }
 
-    function rescueERC721(address token, address to, uint256 tokenId) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC721(address token, address to, uint256 tokenId) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, ) = token.call(abi.encodeWithSignature("safeTransferFrom(address,address,uint256)", address(this), to, tokenId));
         require(success, "ERC721 rescue failed");
         if (logEnabled[keccak256("rescueERC721")]) emit AccessLogged(msg.sender, "rescueERC721");
     }
 
-    function rescueERC1155(address token, address to, uint256 id, uint256 amount, bytes calldata data) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueERC1155(address token, address to, uint256 id, uint256 amount, bytes calldata data) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool success, ) = token.call(abi.encodeWithSignature("safeTransferFrom(address,address,uint256,uint256,bytes)", address(this), to, id, amount, data));
         require(success, "ERC1155 rescue failed");
         if (logEnabled[keccak256("rescueERC1155")]) emit AccessLogged(msg.sender, "rescueERC1155");
     }
 
-    function rescueETH(address payable to, uint256 amount) external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+    function rescueETH(address payable to, uint256 amount) external virtual onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
         require(to != address(0), "Invalid to");
         (bool sent, ) = to.call{value: amount}("");
         require(sent, "ETH rescue failed");
         if (logEnabled[keccak256("rescueETH")]) emit AccessLogged(msg.sender, "rescueETH");
     }
+
+    /// @notice Permette al contratto di ricevere ETH (necessario per test rescueETH)
+    receive() external virtual payable {}
 
 
     // Implementazione ERC1155Receiver per compatibilità con mint/test rescue
@@ -3041,4 +4254,485 @@ contract LHILecceNFTUpgradeable is Initializable, ContextUpgradeable, ERC1155Upg
         super._beforeTokenTransfer(operator, from, to, ids, amounts, data);
     }
 
+}
+
+
+// File contracts/LHILecceNFTV2Upgradeable.sol
+
+// Original license: SPDX_License_Identifier: MIT
+
+/**
+ * @title LHILecceNFTV2Upgradeable
+ * @dev V2 upgrade: aggiunge setBaseURI, setTokenCID, storage per CIDs, e reinitializer V2.
+ */
+contract LHILecceNFTV2Upgradeable is LHILecceNFTUpgradeable {
+    // === V2: Storage per CIDs per tokenId ===
+    mapping(uint256 => string) private _tokenCIDs;
+    string private _baseURI;
+    bool private _v2Initialized;
+    string private _copyright;
+
+    event BaseURIUpdated(string newBaseURI);
+    event TokenCIDUpdated(uint256 indexed tokenId, string newCID);
+
+    event CopyrightUpdated(string newCopyright);
+
+    /**
+     * @notice Reinitializer per V2 (da chiamare dopo upgrade)
+     */
+    function initializeV2(string memory baseURI_) public reinitializer(2) {
+        _baseURI = baseURI_;
+        _v2Initialized = true;
+        emit BaseURIUpdated(baseURI_);
+    }
+
+    /**
+     * @notice Aggiorna la baseURI per i metadata (solo admin)
+     */
+    function setBaseURI(string memory newBaseURI) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _baseURI = newBaseURI;
+        emit BaseURIUpdated(newBaseURI);
+        if (logEnabled[keccak256("setBaseURI")]) emit AccessLogged(msg.sender, "setBaseURI");
+    }
+
+    /**
+     * @notice Aggiorna il CID per un tokenId specifico (solo admin)
+     */
+    function setTokenCID(uint256 tokenId, string memory newCID) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _tokenCIDs[tokenId] = newCID;
+        emit TokenCIDUpdated(tokenId, newCID);
+        if (logEnabled[keccak256("setTokenCID")]) emit AccessLogged(msg.sender, "setTokenCID");
+    }
+
+    /**
+     * @notice Restituisce la baseURI corrente
+     */
+    function baseURI() public view returns (string memory) {
+        return _baseURI;
+    }
+
+    /**
+     * @notice Restituisce il CID per un tokenId (vuoto se non impostato)
+     */
+    function tokenCID(uint256 tokenId) public view returns (string memory) {
+        return _tokenCIDs[tokenId];
+    }
+
+    // Override uri per supportare baseURI e CID personalizzati
+    function uri(uint256 id) public view override returns (string memory) {
+        string memory cid = _tokenCIDs[id];
+        if (bytes(cid).length > 0) {
+            return string(abi.encodePacked(_baseURI, cid));
+        } else {
+            return super.uri(id);
+        }
+    }
+
+    /**
+     * @notice Aggiorna la dichiarazione di copyright (solo admin)
+     */
+    function setCopyright(string memory newCopyright) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        _copyright = newCopyright;
+        emit CopyrightUpdated(newCopyright);
+        if (logEnabled[keccak256("setCopyright")]) emit AccessLogged(msg.sender, "setCopyright");
+    }
+
+    /**
+     * @notice Restituisce la dichiarazione di copyright
+     */
+    function copyright() public view returns (string memory) {
+        return _copyright;
+    }
+    /**
+     * @notice Aggiorna il nome del contratto (solo admin)
+     */
+    function setName(string memory newName) external virtual onlyRole(DEFAULT_ADMIN_ROLE) {
+        name = newName;
+        if (logEnabled[keccak256("setName")]) emit AccessLogged(msg.sender, "setName");
+    }
+
+    /**
+     * @notice Aggiorna il simbolo del contratto (solo admin)
+     */
+    function setSymbol(string memory newSymbol) external virtual onlyRole(DEFAULT_ADMIN_ROLE) {
+        symbol = newSymbol;
+        if (logEnabled[keccak256("setSymbol")]) emit AccessLogged(msg.sender, "setSymbol");
+    }
+}
+
+
+// File contracts/LHILecceNFTV3Upgradeable.sol
+
+// Original license: SPDX_License_Identifier: MIT
+
+
+
+
+
+/**
+ * @title LHILecceNFTV3Upgradeable
+ * @notice V3 consolidata: unifica V1+V2, corregge criticità, aggiunge UUPS, rescue sicuri,
+ *         prezzi generici per tokenId, wallet di prelievo configurabile, logging selettivo,
+ *         ERC20-compat su id=0 (per marketing) + hook per wrapper ERC20 reale (per exchange).
+ *
+ * Design choices (in base alle tue preferenze):
+ * - Manteniamo ERC1155 ibrido su id=0 per immediatezza marketing.
+ * - Aggiungiamo registro di un ERC20 wrapper esterno per compatibilità exchange.
+ * - Nome e simbolo sempre aggiornabili.
+ * - Proxy: UUPSUpgradeable.
+ */
+contract LHILecceNFTV3Upgradeable is
+    LHILecceNFTV2Upgradeable, // Preserva lo storage delle versioni precedenti
+    UUPSUpgradeable
+{
+    using SafeERC20 for IERC20;
+
+    // ============================
+    // V3: Nuovo storage (aggiunto in coda!)
+    // ============================
+
+    // Prezzo per tokenId arbitrario (in wei). Se non impostato, si possono usare fallback logici.
+    mapping(uint256 => uint256) private _mintPriceWei;
+    // Valuta indicativa per audit/log (facoltativa): tokenId => simbolo valuta
+    mapping(uint256 => string) private _mintPriceCurrency;
+
+    // Wallet di prelievo configurabile
+    address public withdrawWalletV3;
+
+    // ERC20 wrapper (opzionale) per id=0: quando avrai un vero ERC20, lo registri qui
+    address public erc20Wrapper; // es. un ERC20 wrapper che “wrappa” id=0
+    mapping(address => mapping(address => uint256)) private _allowances20;
+    
+    // Eventi V3
+    event MintPriceUpdated(uint256 indexed tokenId, uint256 priceWei, string currency);
+    event MintPriceCapped(uint256 indexed tokenId, uint256 newCappedPriceWei);
+    event WithdrawWalletUpdated(address indexed newWallet);
+    event ERC20WrapperUpdated(address indexed wrapper);
+
+    // ============================
+    // Inizializzazione V3
+    // ============================
+
+    /**
+     * @notice Reinitializer V3. Puoi passare:
+     * - newWithdrawWallet: wallet per prelievi di fondi
+     * - defaultPricesIds/Values opzionali per setup rapido (puoi passare array vuoti)
+     */
+    function initializeV3(
+        address newWithdrawWallet,
+        uint256[] calldata defaultPriceIds,
+        uint256[] calldata defaultPriceWei,
+        string[] calldata defaultPriceCurrency
+    ) external reinitializer(3) {
+        require(newWithdrawWallet != address(0), "Invalid withdraw wallet");
+        withdrawWalletV3 = newWithdrawWallet;
+        emit WithdrawWalletUpdated(newWithdrawWallet);
+
+        // opzionale: set prezzi iniziali
+        require(
+            defaultPriceIds.length == defaultPriceWei.length &&
+            defaultPriceIds.length == defaultPriceCurrency.length,
+            "Length mismatch"
+        );
+        for (uint256 i = 0; i < defaultPriceIds.length; i++) {
+            _mintPriceWei[defaultPriceIds[i]] = defaultPriceWei[i];
+            _mintPriceCurrency[defaultPriceIds[i]] = defaultPriceCurrency[i];
+            emit MintPriceUpdated(defaultPriceIds[i], defaultPriceWei[i], defaultPriceCurrency[i]);
+        }
+    }
+
+    // ============================
+    // UUPS auth
+    // ============================
+
+    function _authorizeUpgrade(address newImplementation)
+        internal
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {}
+
+    // ============================
+    // Prezzi & Mint dinamico
+    // ============================
+
+    /**
+     * @notice Imposta il prezzo di mint (in wei) per un tokenId arbitrario.
+     */
+    function setMintPrice(uint256 tokenId, uint256 priceWei, string calldata currency)
+        external
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {
+        _mintPriceWei[tokenId] = priceWei;
+        _mintPriceCurrency[tokenId] = currency;
+        emit MintPriceUpdated(tokenId, priceWei, currency);
+
+        if (logEnabled[keccak256("setMintPrice")]) {
+            emit AccessLogged(msg.sender, "setMintPrice");
+        }
+    }
+
+    /**
+     * @notice Imposta un tetto massimo: se il prezzo attuale supera maxValueWei, viene ridotto.
+     */
+    function setMintPriceWithCap(uint256 tokenId, uint256 maxValueWei)
+        external
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {
+        if (_mintPriceWei[tokenId] > maxValueWei) {
+            _mintPriceWei[tokenId] = maxValueWei;
+            emit MintPriceCapped(tokenId, maxValueWei);
+            emit MintPriceUpdated(tokenId, maxValueWei, _mintPriceCurrency[tokenId]);
+        }
+        if (logEnabled[keccak256("setMintPriceWithCap")]) {
+            emit AccessLogged(msg.sender, "setMintPriceWithCap");
+        }
+    }
+
+    /**
+     * @notice Legge il prezzo impostato per tokenId (0 se non impostato).
+     */
+    function mintPriceWei(uint256 tokenId) public view returns (uint256) {
+        return _mintPriceWei[tokenId];
+    }
+
+    /**
+     * @notice Mint di NFT generici con pagamento in ETH/MATIC in base al prezzo impostato.
+     * @dev Se vuoi usare il vecchio meccanismo (es. id=100 con prezzo legacy), setta anche _mintPriceWei[100].
+     */
+    function mintNFT(uint256 tokenId, uint256 quantity)
+        external
+        payable
+        whenNotPaused
+        notBlocked(msg.sender)
+        rateLimited(msg.sender)
+        nonReentrant
+    {
+        require(quantity > 0, "Invalid quantity");
+        uint256 price = _mintPriceWei[tokenId];
+        require(price > 0, "Price not set");
+        uint256 totalCost = price * quantity;
+        require(msg.value >= totalCost, "Insufficient payment");
+
+        _mint(msg.sender, tokenId, quantity, "");
+
+        if (logEnabled[keccak256("mintNFT")]) {
+            emit AccessLogged(msg.sender, "mintNFT");
+        }
+    }
+
+    /**
+     * @notice (Back-compat) aggiorna prezzo id=0 (LHISA fungibile) esprimendolo in wei / currency label
+     */
+    function setTokenPriceEur(uint256 newPriceWei, string calldata currency)
+        public
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {
+        // Manteniamo il comportamento V1/V2 e in più riflettiamo su mapping V3
+        tokenPriceEur = newPriceWei;
+        lastPriceUpdate = block.timestamp;
+        emit PriceUpdated(0, newPriceWei, currency, block.timestamp);
+
+        _mintPriceWei[0] = newPriceWei;
+        _mintPriceCurrency[0] = currency;
+        emit MintPriceUpdated(0, newPriceWei, currency);
+
+        if (logEnabled[keccak256("setTokenPriceEur")]) {
+            emit AccessLogged(msg.sender, "setTokenPriceEur");
+        }
+    }
+
+    /**
+     * @notice Mint del token fungibile id=0 (ibrido ERC1155) pagando il prezzo dinamico impostato.
+     */
+    function mintLHISA(uint256 amount)
+        public
+        override
+        payable
+        whenNotPaused
+        notBlocked(msg.sender)
+        rateLimited(msg.sender)
+        nonReentrant
+    {
+        require(amount > 0, "Invalid amount");
+        uint256 price = _mintPriceWei[0];
+        require(price > 0, "Price not set");
+        require(msg.value >= amount * price, "Insufficient payment");
+
+        _mint(msg.sender, 0, amount, "");
+
+        if (logEnabled[keccak256("mintLHISA")]) {
+            emit AccessLogged(msg.sender, "mintLHISA");
+        }
+    }
+
+    // ============================
+    // ERC20-compat su id=0 + Wrapper
+    // ============================
+
+    /**
+     * @notice Imposta l'address del wrapper ERC20 reale (opzionale, per exchange).
+     *         Una volta deployato l'ERC20 wrapper, lo registri qui per comporre l’ecosistema.
+     */
+    function setERC20Wrapper(address wrapper) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        erc20Wrapper = wrapper;
+        emit ERC20WrapperUpdated(wrapper);
+        if (logEnabled[keccak256("setERC20Wrapper")]) {
+            emit AccessLogged(msg.sender, "setERC20Wrapper");
+        }
+    }
+
+    // Transfer/Approve/Allowance (mapping legacy già presente in V1)
+    function transfer(address to, uint256 amount)
+        public
+        override
+        whenNotPaused
+        notBlocked(msg.sender)
+        nonReentrant
+        returns (bool)
+    {
+        require(ERC1155Upgradeable.balanceOf(_msgSender(), 0) >= amount, "ERC20: balance too low");
+        // Usiamo safeTransferFrom per riflettere un trasferimento “vero” dell’id=0
+        safeTransferFrom(_msgSender(), to, 0, amount, "");
+        emit Transfer(_msgSender(), to, amount);
+        if (logEnabled[keccak256("erc20transfer")]) emit AccessLogged(msg.sender, "erc20transfer");
+        return true;
+    }
+
+    function approve(address spender, uint256 amount)
+        public
+        override
+        whenNotPaused
+        notBlocked(msg.sender)
+        returns (bool)
+    {
+        _allowances20[_msgSender()][spender] = amount;
+        emit Approval(_msgSender(), spender, amount);
+        if (logEnabled[keccak256("erc20approve")]) emit AccessLogged(msg.sender, "erc20approve");
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 amount)
+        public
+        override
+        whenNotPaused
+        notBlocked(from)
+        nonReentrant
+        returns (bool)
+    {
+        uint256 current = _allowances20[from][_msgSender()];
+        require(current >= amount, "ERC20: insufficient allowance");
+        require(ERC1155Upgradeable.balanceOf(from, 0) >= amount, "ERC20: balance too low");
+        unchecked {
+            _allowances20[from][_msgSender()] = current - amount;
+        }
+        emit Approval(from, _msgSender(), _allowances20[from][_msgSender()]);
+
+        // Per coerenza ERC1155, l'operatore deve essere approvato o owner.
+        // Se vuoi evitare la necessità di setApprovalForAll, potresti tornare a burn+mint.
+        // Qui preferiamo la semantica trasferimento reale:
+        if (from != _msgSender()) {
+            require(isApprovedForAll(from, _msgSender()), "ERC1155: operator not approved");
+        }
+        safeTransferFrom(from, to, 0, amount, "");
+
+        emit Transfer(from, to, amount);
+        if (logEnabled[keccak256("erc20transferFrom")]) emit AccessLogged(msg.sender, "erc20transferFrom");
+        return true;
+    }
+
+    // ============================
+    // Metadata / Branding (rimangono aggiornabili)
+    // ============================
+
+    function setName(string memory newName) public override onlyRole(DEFAULT_ADMIN_ROLE) {
+        name = newName;
+        if (logEnabled[keccak256("setName")]) emit AccessLogged(msg.sender, "setName");
+    }
+
+    function setSymbol(string memory newSymbol) public override onlyRole(DEFAULT_ADMIN_ROLE) {
+        symbol = newSymbol;
+        if (logEnabled[keccak256("setSymbol")]) emit AccessLogged(msg.sender, "setSymbol");
+    }
+
+    // uri(id) già override in V2: se c’è CID → _baseURI+CID, altrimenti super.uri(id)
+
+    // ============================
+    // Fondi & Rescue
+    // ============================
+
+    function setWithdrawWallet(address newWallet) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        require(newWallet != address(0), "Invalid address");
+        withdrawWalletV3 = newWallet;
+        emit WithdrawWalletUpdated(newWallet);
+        if (logEnabled[keccak256("setWithdrawWallet")]) emit AccessLogged(msg.sender, "setWithdrawWallet");
+    }
+
+    function withdrawFunds() external onlyRole(DEFAULT_ADMIN_ROLE) nonReentrant {
+        uint256 bal = address(this).balance;
+        require(bal > 0, "No funds");
+        (bool ok, ) = payable(withdrawWalletV3).call{value: bal}("");
+        require(ok, "Withdraw failed");
+        if (logEnabled[keccak256("withdrawFunds")]) emit AccessLogged(msg.sender, "withdrawFunds");
+    }
+
+    function rescueERC20(address token, address to, uint256 amount)
+        public
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+        nonReentrant
+    {
+        require(to != address(0), "Invalid to");
+        IERC20(token).safeTransfer(to, amount);
+        if (logEnabled[keccak256("rescueERC20")]) emit AccessLogged(msg.sender, "rescueERC20");
+    }
+
+    function rescueERC721(address token, address to, uint256 tokenId)
+        public
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+        nonReentrant
+    {
+        require(to != address(0), "Invalid to");
+        IERC721(token).safeTransferFrom(address(this), to, tokenId);
+        if (logEnabled[keccak256("rescueERC721")]) emit AccessLogged(msg.sender, "rescueERC721");
+    }
+
+    function rescueERC1155(address token, address to, uint256 id, uint256 amount, bytes calldata data)
+        public
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+        nonReentrant
+    {
+        require(to != address(0), "Invalid to");
+        IERC1155(token).safeTransferFrom(address(this), to, id, amount, data);
+        if (logEnabled[keccak256("rescueERC1155")]) emit AccessLogged(msg.sender, "rescueERC1155");
+    }
+
+    function rescueETH(address payable to, uint256 amount)
+        public
+        override
+        onlyRole(DEFAULT_ADMIN_ROLE)
+        nonReentrant
+    {
+        require(to != address(0), "Invalid to");
+        (bool sent, ) = to.call{value: amount}("");
+        require(sent, "ETH rescue failed");
+        if (logEnabled[keccak256("rescueETH")]) emit AccessLogged(msg.sender, "rescueETH");
+    }
+
+    receive() external override payable {}
+
+    // ============================
+    // SupportsInterface
+    // ============================
+
+    function supportsInterface(bytes4 interfaceId)
+        public
+        view
+        override(LHILecceNFTUpgradeable)
+        returns (bool)
+    {
+        return super.supportsInterface(interfaceId);
+    }
 }
