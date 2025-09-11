@@ -25,6 +25,15 @@
 const { ethers } = require("hardhat");
 
 async function main() {
+  // Initialize contract first
+  const proxyAddress = "0x7F964C6F26CfD64592e598ec8677C393014b003e";
+  const [signer] = await ethers.getSigners();
+  const contract = await ethers.getContractAt(
+    "LHILecceNFTV3Upgradeable",
+    proxyAddress,
+    signer
+  );
+
   // Imposta il contractURI per la collezione (visibilità su MetaMask/OpenSea)
   const contractUriCid = "bafkreiagf2q6q3i4uxm52lirxdjf4jmtxk4de6dorlckya6tj72p7s5obe";
   const contractUri = `ipfs://${contractUriCid}`;
@@ -35,13 +44,6 @@ async function main() {
   } else {
     console.warn("⚠️  La funzione setContractURI non è disponibile sul contratto.");
   }
-  const proxyAddress = "0x7F964C6F26CfD64592e598ec8677C393014b003e";
-  const [signer] = await ethers.getSigners();
-  const contract = await ethers.getContractAt(
-    "LHILecceNFTV3Upgradeable",
-    proxyAddress,
-    signer
-  );
 
   // Imposta la base URI per tutti i token
   const baseUri = "ipfs://bafybeiep63gjj7coo5hvhq7dvhmjp6k2mjqnm2a7zqhanvj4spokredtvy/";
