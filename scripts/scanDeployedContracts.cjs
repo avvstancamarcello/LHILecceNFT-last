@@ -3,7 +3,7 @@ require("dotenv").config();
 const axios = require("axios");
 const { ethers } = require("hardhat");
 
-const account = "0x83114bA5262CD62AF6E7d619035d20bfaF33Eaa5";
+const account = "0x514EFc732Cc787fb19C90d01eDaf5a79d7E2385D";
 
 async function main() {
   console.log("🚀 Avvio scanner per account:", account);

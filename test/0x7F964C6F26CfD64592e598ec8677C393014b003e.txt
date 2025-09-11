@@ -1,0 +1,20 @@
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/deployProxy.cjs --network polygon
+[
+  {
+    version: '0.8.26',
+    settings: {
+      optimizer: [Object],
+      evmVersion: 'paris',
+      outputSelection: [Object]
+    }
+  }
+]
+🚀 Deploy del contratto Proxy in corso...
+Warning: A proxy admin was previously deployed on this network
+
+    This is not natively used with the current kind of proxy ('uups').
+    Changes to the admin will have no effect on this new proxy.
+
+✅ Contratto Proxy deployato all'indirizzo: 0x7F964C6F26CfD64592e598ec8677C393014b003e
+🎉 Il tuo contratto è ora aggiornabile e funzionante!
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$
