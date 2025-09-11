@@ -1,0 +1,69 @@
+const { ethers } = require("ethers");
+require("dotenv").config();
+
+const provider = new ethers.providers.JsonRpcProvider("https://polygon-rpc.com/");
+
+// ERC1967 implementation slot
+const ERC1967_SLOT = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
+
+const addressProxy = "0x02377434f577ea8A4bb41107D07c52f986B5e03f";
+const addressImpl  = "0x8AeE9ef3996Ff4C4BA72393E8a88DB6Fef27dD42";
+
+// Candidate function signatures for token manager
+const candidates = [
+  "function tokenManager() view returns (address)",
+  "function getTokenManager() view returns (address)",
+  "function token_manager() view returns (address)",
+  "function tokenManagerAddress() view returns (address)"
+];
+
+async function checkImplementation(proxy, supposedImpl) {
+  const slot = await provider.getStorageAt(proxy, ERC1967_SLOT);
+  const implAddress = "0x" + slot.slice(-40);
+  return implAddress.toLowerCase() === supposedImpl.toLowerCase()
+    ? implAddress
+    : null;
+}
+
+async function checkTokenManager(contractAddr, supposedManager) {
+  for (const fn of candidates) {
+    try {
+      const abi = [fn];
+      const contract = new ethers.Contract(contractAddr, abi, provider);
+      const fnName = fn.match(/function\s+([^\(]+)/)[1];
+      const result = await contract[fnName]();
+      if (result && result.toLowerCase() === supposedManager.toLowerCase()) {
+        return fnName;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function main() {
+  // 1. Implementation check (proxy → implementation)
+  const implFound = await checkImplementation(addressProxy, addressImpl);
+  if (implFound) {
+    console.log(`✅ ${addressProxy} is a proxy for implementation: ${implFound}`);
+  } else {
+    console.log(`❌ ${addressProxy} is NOT a proxy for implementation: ${addressImpl}`);
+  }
+
+  // 2. Token Manager check (proxy has implementation as manager)
+  const fn1 = await checkTokenManager(addressProxy, addressImpl);
+  if (fn1) {
+    console.log(`✅ ${addressImpl} is token manager of ${addressProxy} via function ${fn1}`);
+  } else {
+    console.log(`❌ ${addressImpl} is NOT token manager of ${addressProxy}`);
+  }
+
+  // 3. Token Manager check (implementation has proxy as manager)
+  const fn2 = await checkTokenManager(addressImpl, addressProxy);
+  if (fn2) {
+    console.log(`✅ ${addressProxy} is token manager of ${addressImpl} via function ${fn2}`);
+  } else {
+    console.log(`❌ ${addressProxy} is NOT token manager of ${addressImpl}`);
+  }
+}
+
+main();

@@ -11,7 +11,7 @@ async function main() {
   }
 
   // Utilizza un endpoint di Etherscan per testare l'API key multichain
-  const testUrl = `https://api.etherscan.io/api?module=stats&action=tokensupply&contractaddress=0x0000000000000000000000000000000000001010&apikey=${apiKey}`;
+  const testUrl = 'https://api.etherscan.io/api?module=stats&action=tokensupply&contractaddress=0x0000000000000000000000000000000000001010&apikey=${apiKey}`
 
   console.log("🚀 Verifico la validità di POLYGONSCAN_API_KEY su Etherscan...");
   console.log(`URL test: ${testUrl}`);

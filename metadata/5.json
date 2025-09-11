@@ -1,0 +1,19 @@
+{
+  "name": "LHI Lecce NFT #5",
+  "description": "Depression Free together. LHISA LECCE Money NFT for Medical Research and Healing from DEPRESSION.",
+  "image": "ipfs://cabafybeihas55untudt53ikivw6i5nicxqev2vtegrldlla7ddd2naxf7idq/5.jpg",
+  "attributes": [
+    {
+      "trait_type": "Valore nominale",
+      "value": "5 MATIC"
+    },
+    {
+      "trait_type": "Series",
+      "value": "Collezione LHI Lecce"
+    },
+    {
+      "trait_type": "type",
+      "value": "Token ERC-1155"
+    }
+  ]
+}

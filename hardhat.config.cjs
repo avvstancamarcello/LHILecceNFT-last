@@ -2,6 +2,7 @@
 
 require("@nomiclabs/hardhat-ethers");
 require("@openzeppelin/hardhat-upgrades");
+require("hardhat-storage-layout");
 require("dotenv/config");
 // Se hai anche un file TypeScript (come upgrade-v3.ts), devi aggiungere il require per ts-node.
 // require("ts-node/register/transpile-only");

@@ -1,0 +1,22 @@
+// scripts/initializeTokenManager.cjs
+const { ethers } = require("hardhat");
+
+async function main() {
+    const deployedContractAddress = "0xFd7435f53FBEF3E4b2d9DB85848500e172cd5e10";
+    const usdcAddress = "0x2791bca1f2de4661ed88b8c1014f331faa8f7ed1"; // Corretto
+    const usdtAddress = "0xc2132d05d31c914a87c6611c10748b61d9f18a93"; // Corretto
+    const daiAddress = "0x8f3cf7ad23cd3cadbd973ab2d1bcf2ac2b65e64f"; // Corretto
+    const wethAddress = "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619"; // Corretto
+
+    const [owner] = await ethers.getSigners();
+    const tokenManager = await ethers.getContractAt("LHITokenManager", deployedContractAddress, owner);
+
+    console.log("Inizializzo il contratto TokenManager...");
+    await tokenManager.initialize(usdcAddress, usdtAddress, daiAddress, wethAddress);
+    console.log("✅ TokenManager inizializzato con successo!");
+}
+
+main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+});

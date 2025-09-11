@@ -1,0 +1,55 @@
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ node scripts/grantAdminRole.cjs
+[dotenv@17.2.1] injecting env (4) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+Transazione inviata: 0x8c10ca742b1df676ec79370ab5c81eb6f5c84273879dc4a410bf13642f3dc88e
+Ruolo DEFAULT_ADMIN_ROLE assegnato a 0x514EFc732Cc787fb19C90d01eDaf5a79d7E2385D
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ nano ls
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ cd scripts
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/checkBalance.cjs --network polygon
+🚀 Verifico il saldo del wallet...
+Indirizzo del wallet: 0x514EFc732Cc787fb19C90d01eDaf5a79d7E2385D
+✅ Successo! Il saldo del tuo wallet è: 50.745770570131351769 POL
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/deployTokenManager.cjs --network polygon
+Inizio il deploy del Contratto TokenManager...
+✅ TokenManager deployato con successo! Indirizzo del contratto:  0x3b30e60EB67082b7359c43799A13ffcE80945bcA
+Error: bad address checksum (argument="address", value="0x2791Bca1f2de4661ED88b8C1014f331Faa8f7eD1", code=INVALID_ARGUMENT, version=address/5.8.0)Inizio il deploy della Implementation LHI Lecce NFT...
+✅ Implementation deployata con successo! Indirizzo del contratto:  0xCa8aa6bD3E06139b1976d1b9504e4eDF1AB2cb4A
+Error: missing argument: passed to contract (count=3, expectedCount=4, code=MISSING_ARGUMENT, version=contracts/5.8.0)
+
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/deployImplementation.cjs --network polygon
+Inizio il deploy della Implementation LHI Lecce NFT...
+✅ Implementation deployata con successo! Indirizzo del contratto:  0xFE0A56684B40922ebd3EcFEA905016c841a34b8D
+✅ Implementation inizializzata con successo!
+Owner del contratto:  0x514EFc732Cc787fb19C90d01eDaf5a79d7E2385D
+Base URI impostata:  ipfs://bafybeiep63gjj7coo5hvhq7dvhmjp6k2mjqnm2a7zqhanvj4spokredtvy/
+Contract URI impostata:  ipfs://bafkreiagf2q6q3i4uxm52lirxdjf4jmtxk4de6dorlckya6tj72p7s5obe
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$
+
+IMPLEMENTAZIONE 2025 8 settembre 0x97C253D8242bB91dFDDC410434e74c456590f756
+
+✅ TokenManager deployato con successo! Indirizzo del contratto:  0x3b30e60EB67082b7359c43799A13ffcE80945bcA
+✅ Implementation deployata con successo! Indirizzo del contratto:  0xFE0A56684B40922ebd3EcFEA905016c841a34b8D
+
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/deployImplementation.cjs --network polygon
+Inizio il deploy della Implementation LHI Lecce NFT...
+✅ Implementation deployata con successo! Indirizzo del contratto:  0x97C253D8242bB91dFDDC410434e74c456590f756
+✅ Implementation inizializzata con successo!
+Owner del contratto:  0x514EFc732Cc787fb19C90d01eDaf5a79d7E2385D
+Base URI impostata:  ipfs://bafybeiep63gjj7coo5hvhq7dvhmjp6k2mjqnm2a7zqhanvj4spokredtvy/
+Contract URI impostata:  ipfs://bafkreiagf2q6q3i4uxm52lirxdjf4jmtxk4de6dorlckya6tj72p7s5obe
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$
+
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/setFTMintPrice.cjs --network polygon
+Inizio il processo per impostare il prezzo del Token ID 0...
+✅ Prezzo impostato con successo per il Token ID 0 a 0.05 POL.
+Transazione hash: 0x7bb1c254a0ecbe9cbb071ff4aa47cec4edd07aac2491af9b0e9b4f5dd5920de8
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/mintFT.cjs --network polygon
+Inizio il processo di minting di 100 FT...
+Transazione di minting inviata, in attesa di conferma...
+✅ Minting completato! Sono stati generati 100 token.
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$
+0x97C253D8242bB91dFDDC410434e74c456590f756
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$ npx hardhat run scripts/setNFTMintPrice.cjs --network polygon
+Inizio il processo per impostare il prezzo del Token ID 5...
+✅ Prezzo impostato con successo per il Token ID 5 a 5.0 POL.
+Transazione hash: 0xb6f8dc59cd325b63d1c9d2531447ed5592a2a3b3b2f65794250d12ab18ecb695
+avvocato@LAPTOP-7E2BDF4K:~/MyHardhatProjects/LHILecceNFT$
